@@ -1,5 +1,3 @@
-# The LuxRender User's Manual
-
 Welcome to the Flatpak-LuxRender User's Manual! These pages are intended to supersede the now-defunct LuxRender Wiki, which has been offline since 2018. Much of the content contained herein has been copied from that resource verbatim.
 
 
