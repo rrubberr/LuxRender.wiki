@@ -63,3 +63,48 @@ The functionality of this menu can also be accessed by using the buttons at the 
 
 
 ### View
+
+* Copy Log - Copies the contents of the log window to the clipboard
+* Clear Log - Deletes all log messages from the Log window
+* Full Screen - Enables full screen mode. Press the hotkey (ESC) to return to normal.
+* Normal Screen - Returns from full screen to a normal window.
+* Overlay Statistics - toggles the visibility of a statistics bar underneath the render image. Note that this bar will not be visible in the exported image.
+* Show Alpha - Toggles a checkerboard background for testing alpha channels.
+* Show Sampling Map - This option does the same as clicking the Refine Brush tab. It shows how LuxRender prioritizes areas of the render (white areas being most important). This can be modified by painting the important areas onto the image with the brush tool.
+* Show Side Panel - Toggles the visibility of the left window panels. 
+
+
+### Help
+
+The help menu contains self explanatory links to this wiki and other parts of the LuxRender site. The "About" menu item displays a screen with the version of LuxRender you are using along with the names of the developers.
+
+
+## Render Tab
+
+The render tab contains a preview which shows the current results. By default it is updated regularly. It also contains the side pane (see below).
+
+Depending on mode (see above) pressing the left mouse button in the preview area will either pan the image or zoom in on a rectangle. Pressing the middle mouse buttons zooms to fit the screen; the mouse wheel zooms in or out; the right mouse button zooms to 100%. 
+
+
+## Render Bar
+
+The render bar, below the tabs, provides quick access to resuming, pausing and stopping the rendering, as well as copying the output image to clipboard. It also displays how many threads LuxRender is currently using for rendering, and allows you to increment or decrement the number of threads. 
+
+
+## Imaging Tab
+
+This tab is a part of the side pane of the render tab. It contains various controls to adjust the post-processing of the rendered image. If the "auto" check box is checked (at bottom) adjusting settings will refresh the image immediately. Otherwise you can press the "Apply" button to force a refresh. The "Reset" button will reset the settings to the values given by the scene file.
+
+The triangle on the right hand side of each title bar allows you to collapse or expand that box. Some boxes such as "Lens Effects" have power buttons which allow you to quickly disable and enable all the effects in that box. 
+
+* Tone Mapping - Allows you to change which tonemapping operator is used and it's parameters.
+
+* Colorspace - Here you can change the color space settings for the output.
+
+* Gamma + Film Response - Allows you to change the gamma of the image.
+
+* HDR Histogram - Displays a histogram of the output image.
+
+* Lens Effects - Allows you to apply various lens effects to the image, such as bloom and vignetting. These are best applied when the render is finished, as some are quite time consuming to apply.
+
+* Noise Reduction - Allows you to apply noise reduction to the output. As with lens effects it's best to apply these when the render is finished. 
