@@ -197,5 +197,211 @@ Log Power
 
 * Modified version of Power that uses the logarithm of a lamp's power. 
 
+## Path
 
+The path integrator uses standard [path tracing](https://web.archive.org/web/20180303064216/http://en.wikipedia.org/wiki/Path_tracing). It will shoot rays from the eye (camera) into the scene, and will continue reflecting or refracting the ray off objects until it finds a light or the search is terminated. Like the bidirectional integrator, path considers all kinds of reflections, not just specular ones.
+
+The path integrator is unbiased, and suitable for exterior renderings and reference renders. It has trouble dealing with complex lighting found in many interiors, and as a result is usually slower than bidirectional for interior renderings, and even some exterior renderings.
+Parameters
+
+Bounces
+
+* Maximum number of bounces that a ray is reflected or refracted before the path is terminated. The higher the value, the more complicated indirect lighting will be considered, however at a cost in speed (how much depends on the sampler used). If this value is set very low, the result may be biased. 
+
+Include Environment
+
+* If this flag is enabled, environment light sources will be visible via specular reflections. Default is on. 
+
+Direct light sampling
+
+* If this flag is enabled, the path integrator will perform direct light sampling at each intersection. If this flag is disabled, it will only use brute force path tracing. Disabling this flag is generally only useful on scenes that only use an HDRI for illumination. 
+
+Strategy
+
+* Which strategy the integrator should use when sampling light sources. Selecting one will cause it to pick a single light source at each vertex, while all will make it sample all the light sources in the scene at each vertex. The default is auto, which will pick the optimal strategy depending on the number of lights in the scene. 
+
+Russian Roulette
+
+* Determines the Russian Roulette strategy. The Russian Roulette technique is used to avoid spending time considering "unimportant" paths. This is done by terminating a path at an earlier stage. The default is efficiency, which tries to optimize the overall efficiency by considering past sample values. The alternative strategy is probability which will determine at each bounce if the path should be continued based on a fixed probability. This will significantly speed up rendering but may introduce more noise in the result. If set to none paths will be terminated based only on the bounces parameter.
+
+## ExPhotonMap
+
+A spectral photon mapping integrator. In the first pass, it will cast rays from the light source and generate a photon map. In a second pass, it will render the map with direct lighting or path tracing.
+
+It's a good speed/quality rendering method, and is recommended if bidirectional is too slow for a particular job. (Such as animations, where the long, unpredictable render times of bidirectional are problematic) For more information, see Intro to ExPhotonMap.
+
+Note that ExPhotonMap does not use an irradiance cache for final gathering, and as such may be slower than some other photon-map based renderers.
+
+### Parameters
+
+Direct photons
+
+* The target number of direct light photons.
+
+* These are deposited where a light ray hits a surface directly after leaving the light source. You will need a lot of these, but they generally fill pretty quick. The default 1 million is fine in most cases. 
+
+
+Indirect photons
+
+* The target number of photons for soft indirect light.
+
+* These are deposited from light rays that bounced off another surface prior to landing. This map is the one that your global illumination solution will be computed from, for the most part. For most scenes 500,000-1,000,000 is recommended, although some scenes don't need that many and others need more. Light rays that bounced from a very glossy surface are considered reflection caustics, and are dealt with by the caustic photon map. 
+
+Caustic photons
+
+* Target number of photons for reflection and refraction caustics
+
+* These are left by light rays that passed through a glass material or bounced off a highly glossy surface prior to landing. In most cases, these are not common paths and hence they will fill slowly. Accurate caustics can still take over 1,000,000 caustic photons though, so be careful with the glass materials. If your scene contains no glass and mostly dull materials, this map will not be able to fill and LuxRender should give up on it after 15 seconds or so. You can avoid this and shut off caustics entirely by setting this value to 0. Note that if you set 0 caustic photons and you do have glass in your scene, it will cast a solid shadow. 
+
+Radiance photons
+
+* Target number of final gather photons
+
+* A special photon map storing the outgoing radiance (surface brightness) of a point, used to shortcut final gather calculation. 
+
+Number of Photons Used/Max Photon Distance
+
+* These two work together, to help focus the search for photons when a ray from the camera hits something. Number of photons used is the maximum number of photons it will take to estimate the light contribution from that ray. Photons will only be taken into account if they are closer to the hit than the value set for Max photon distance. You can usually leave these settings at their default value. 
+
+Max depths
+
+* These are the maximum recursion depths for the photon pass and the rendering pass. They work pretty much the same as for any other integrator. 
+
+Final Gathering/Gather Angle/Samples
+
+* Final gathering will make LuxRender perform a more thorough (though also more biased) rendering pass. Instead of using the photon map directly, it will at each camera ray hit point shoot a set of secondary rays. It will then use the radiance photon map at these secondary hit points to estimate how much light reaches the camera ray's hit point, and use this to determine the overall light contribution for that camera ray.
+
+* "Gather angle" deals with the problem that some photon contributions at those secondary hit points could in fact be impossible: the photons could be bouncing off in a completely different direction than towards the camera hit point. In order to filter out those photons they will be rejected if the angle between their direction and the direction to the camera hit point is too large. The "gather angle" parameter defines this value. 5-10 degrees is a good starting point. Wider angles can speed up rendering by allowing fewer final gather samples, but increase bias: it will make some surfaces strangely (and incorrectly) bright. Too low values may reject too many photons leading to uneven lighting.
+
+* The last final gathering parameter, samples, is simply the number of secondary rays that will be fired at each intersection. The default is 32, which works well most of the time, although many scenes can get by with less, which will increase render speed substantially. If you increase the number of gather samples substantially you could decrease the gather angle somewhat in order to get a less blurry estimation. Gather angle vs samples is something of a balance between accuracy and speed, it can be adjusted how you like. 
+
+Rendering mode
+
+* This is the mode to use during the eye pass. It's usually best to stick with direct and let the photon maps handle caustics and GI, but you can use path tracing too if you so desire. 
+
+Russian Roulette
+
+* Determines the Russian Roulette strategy. The Russian Roulette technique is used to avoid spending time considering "unimportant" paths. This is done by terminating a path at an earlier stage. The default is efficiency, which tries to optimize the overall efficiency by considering past sample values. The alternative strategy is probability which will determine at each bounce if the path should be continued based on a fixed probability. This will significantly speed up rendering but may introduce more noise in the result. If set to none paths will be terminated based only on the bounces parameter.
+
+## Direct Lighting
+
+The directlighting integrator only covers light that shines on a surface directly (or via mirror and glass surfaces) - diffuse or glossy reflection between surfaces is ignored. Hence, the resulting image will not be very realistic.
+
+This integrator constitutes the "classic" raytracing algorithm (Whitted) and is very fast, but only suitable for quick previews.
+Parameters
+
+Max-depth
+
+* Maximum number of specular reflections or refractions to perform before terminating a path. Default is 8. Higher values significantly slows down the integrator, but will show more inter-reflections/refractions.
+
+## SPPM
+
+Experimental stochastic progressive photon mapping integrator. It will perform a series of passes where it first shoots rays from the camera, stores their positions (called "hitpoints"), then fires rays from the lights to see which hitpoints are illuminated. This process is repeated to progressively refine the image. For more information, see the [SPPM](https://web.archive.org/web/20180303064216/http://www.luxrender.net/wiki/SPPM) page.
+Parameters
+
+Max eye depth
+
+* Maximum recursion depth for eye-ray/hitpoint tracing. These rays will continue until they hit a diffuse surface (and are thus able to store a hitpoint) or they reach this depth. 
+
+Max photon depth
+
+* Maximum recursion depth for light/photon tracing. 
+
+Start radius
+
+* The search radius used during the first pass. The radius will be smaller on subsequent passes 
+
+Alpha
+
+* The rate at which the radius shrinks. On each pass, the previous radius is multiplied by this value. Using alpha=1.0 will disable radius reduction, although this is not recommended 
+
+Include Environment
+
+* If this flag is enabled, environment light sources will be visible via specular reflections. Default is on. 
+
+Direct light sampling
+
+* If this flag is enabled, a shadow-ray test will be performed when a hitpoint is stored. If this flag is disabled, the test will not be performed and LuxRender will rely entirely on the photon pass for all lighting. Disabling this option is generally only useful on scenes where all lights are enclosed by geometry. 
+
+Store glossy
+
+* Force use of the photon map for glossy surfaces. This can improve performance, but can often leave weird artifacts. 
+
+Wavelength stratification passes
+
+* Number of initial passes using photons of pre-defined wavelength. This will help SPPM give even colors to start out with, at the cost of a very small bias. 
+
+Lookup accelerator
+
+* Structure used to store the hit points during the photon pass. Hybrid hash grid offers the best performance, but also the highest memory consumption. Parallel hash grid offers fairly good performance with less memory usage. It also has a parameter, parallel hash grid spare, to adjust this; higher values are faster but use more memory 
+
+Pixel sampler
+
+* Sampling pattern used during the eye pass. The default is a Hilbert curve, which works best for most scenes. Tiles, scanning down in strips (linear) and random sampling are also available 
+
+Photon sampler
+
+* Controls whether to use a simply permuted Halton sequence or the experimental adaptive Markov chain Monte Carlo sampling for photons. The latter is a work in progress and may not function correctly. The default is Halton.
+
+## Distributed Path
+
+The distributed path tracer is an extension of the regular path tracer. Instead of selecting a single reflection direction, it will select multiple directions and spawn additional rays along each direction. The number of rays to spawn is configurable per material type (diffuse, specular and glossy). It also features noise rejection techniques, such as discarding very bright sample values (which could lead to very bright pixels). However, due to the number of parameters, it can be quite difficult to adjust properly.
+
+The distributed integrator is mainly meant to be used with animations, where noise control and predictable rendering times is essential. While it is unbiased in theory, typical parameter settings will cause it to be fairly biased. 
+
+## Instant Global Illumination (IGI)
+
+Experimental "Instant Global Illumination" integrator. It will automatically place "virtual point lights" at places it thinks should have indirect illumination. It is somewhat like an automatic version of using extra lamps to fake global illumination, then rendering with classic ray tracing.
+
+# Volume Integrator
+
+The volume integrator handles calculation of light paths through volumes. The best choice will depend on the contents of your scene. 
+
+## Multi
+
+The multi volume integrator allows a ray to scatter as many times as it needs to until the ray is terminated by the surface integrator. This behavior can be slow, but is necessary for heavy-scattering effects such as SSS. Multi offers the best quality, but can result in unreasonably poor performance if a large portion of your image contains scattering volumes (such as fog). 
+
+## Single
+
+The single volume integrator allows only single scattering for volume calculations. This means a ray will scatter once in a given volume, and then no more. This is a useful shortcut for atmospheric effects, since these are normally lightly-scattering volumes that cover the entire scene, and can be very slow to calculate with multi. 
+
+##Emission
+
+Emission is the simplest volume integrator, it will calculate only absorption and emission. It does not calculate scattering. If you are using the "homogeneous" or "heterogeneous" mediums, you will need to use a different volume integrator to get results from it. 
+
+# Filter
+
+While calculating light samples, LuxRender treats the camera surface as a continuous surface - it does not yet take the amount of pixels of the final image into account. Once a certain number of samples has been calculated, it is necessary to decide for all samples to which pixel on the rendering they contribute. This step is executed by the filter.
+
+Typically, a sample contributes to multiple pixels, with most of it contribution being added to the pixel on which it is located and smaller amounts going to neighboring pixels. Different filters differ in the exact distribution of a sample's light contribution and furthermore filters have a setting that defines the size of the total area over which the sample's contribution is spread.
+
+![Filters_SincMitchellBoxGaussian](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/c080bf3a-0c0d-459b-8f9c-8f790265f13a)
+
+Comparison of filters: Sinc, Mitchell, box and Gaussian.
+
+Choosing the right filter influences the sharpness and smoothness of the rendering, although the difference between various filters is subtle. Differences in rendering time are negligible. Using the Mitchell filter with default settings is generally a good and safe choice. However since it has negative lobes (the filter contains negative values), it may produce artifacts if the scene contains small but strong reflections light sources. In this case the gaussian filter may be a better choice.
+
+# Accelerator
+
+The accelerator is used to figure out which objects do not need to be taken into account for the calculation of a ray. It is a way of "compiling" the scene into a format that can be rendered faster.
+
+## QBVH
+
+This accelerator is a modified bounding volume hierarchy accelerator that has 4 children per node instead of two and uses SSE instructions to traverse the tree. It uses much less memory than a kd-tree while providing an equivalent or better speed. In LuxRender, QBVH has much better SSE-optimization than KD-Tree, and as a result will be faster in almost all cases.
+
+If you aren't sure which accelerator to use, QBVH is probably the best choice. 
+
+## SQBVH
+
+Variant of QBVH with spatial-split support. SQBVH offers better performance, but uses more memory and takes longer to build. It has the same parameters as QBVH.
+
+## KD-Tree
+
+Also known as "tabreckdtree", this accelerator is fairly fast, but is more memory-hungry than QBVH and not as well SSE-optimized.
+
+A kd-tree uses only splitting planes that are perpendicular to one of the coordinate system axes. This differs from BSP trees, in which arbitrary splitting planes can be used. In addition, in the typical definition every node of a kd-tree, from the root to the leaves, stores a point.[1] This differs from BSP trees, in which leaves are typically the only nodes that contain points (or other geometric primitives). As a consequence, each splitting plane must go through one of the points in the kd-tree. kd-trees are a variant that store data only in leaf nodes. It is worth noting that in an alternative definition of kd-tree the points are stored in its leaf nodes only, although each splitting plane still goes through one of the points. 
+
+## None
+
+It is possible to not use an accelerator, and simply brute-force the scene. This is not recommended in actual production use. 
 
