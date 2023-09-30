@@ -22,12 +22,12 @@ Compared to Microdisplacement, Loopsubdivision does its thing before any actual 
 
 ![Loop_displacement_map](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/066bdd0b-5445-4ce1-a641-dbdb21133064)
 
-Image map used for displacement.
+_Image map used for displacement._
 
 ![Loop_no_displacement](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/be3ac99c-2f70-45cd-9647-ae04d675731a)
 
-Base mesh, no subdivision, no displacement. 96 triangles
+_Base mesh, no subdivision, no displacement. 96 triangles._
 
 ![Loop_with_displacement](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/1e2f367b-a138-4c2f-9ae4-148d469d2627)
 
-With subdivision, with displacement. 393 216 triangles.
+_With subdivision, with displacement. 393,216 triangles._
