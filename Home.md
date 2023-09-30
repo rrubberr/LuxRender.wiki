@@ -147,9 +147,9 @@ _Image by "Phil Beauchamp"._
 
 Apart from the ubiquitous perspective camera, LuxRender supports orthographic and environment cameras. Using the orthographic camera, one can easily render a front or top view of a model, which can be very convenient for architects. The environment camera can be used to produce 360° panoramas or to produce HDR environment maps for image based lighting. 
 
-###### _Image by "Radiance"._
-
 ![Fp06_cameras](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/abb1106d-a1df-4919-bc98-d1107e0b6068)
+
+_Image by "Radiance"._
 
 # Motion Blur, Depth Of Field and Lens Effects
 
