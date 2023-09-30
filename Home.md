@@ -53,9 +53,9 @@ LuxRender comprises an interactive user interface and exporters for various 3D p
 
 LuxRender is built on physically based equations that model the transportation of light. This allows it to accurately capture a wide  range of phenomena which most other rendering programs are simply unable to reproduce. This also means that it fully supports high-dynamic range (HDR) rendering.
 
-###### _Image by "kls"._
-
 ![Fp06_physbasren](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/ef442133-e805-43c8-8569-b444b1de1a56)
+
+_Image by "kls"._
 
 The core of Luxrender is fully spectral. Unlike other rendering software, which only operates on discrete colors (such as red, green and blue), Luxrender uses individual wavelengths. This allows LuxRender to correctly deal with wavelength dependent effects, such as  dispersion, or accurately capture the color of fluorescent lights. It also makes the rendered images look more natural.
 
@@ -63,9 +63,9 @@ The core of Luxrender is fully spectral. Unlike other rendering software, which 
 
 LuxRender features various render algorithms. Depending on the kind  of scene and whether you're rendering a single image or an animation,  choosing the rights algorithm can speed up rendering significantly.
 
-###### _Image by "kls"._
-
 ![Fp06_optimrenmeth](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/d534978f-05d3-4e2c-be7d-ef193f475153)
+
+_Image by "kls"._
 
 For simple scenes and exteriors path tracing is usually the most efficient method. Bidirectional path tracing combined with Metropolis  sampling gives excellent results for interiors and other scenes with complex lighting.
 
@@ -75,9 +75,9 @@ For animation rendering, there is an option for a low discrepancy (quasi-random)
 
 LuxRender features a variety of material types. Apart from generic materials such as matte and glossy, physically accurate representations  of metal, glass, and car paint are present. Complex properties such as absorption, dispersive refraction and thin film coating are available. 
 
-###### _Image by "J. Peter Lloyd"._
-
 ![Fp06_materials2](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/d59ea119-0ea6-4169-90b7-0bbb45f9b63e)
+
+_Image by "J. Peter Lloyd"._
 
 All materials can be mixed and modified using textures, even recursively. LuxRender supports both procedural textures and image textures (in common file formats, but also HDR). Most material properties are texturable, and all materials support bump and normal mapping.
 
@@ -85,9 +85,9 @@ All materials can be mixed and modified using textures, even recursively. LuxRen
 
 LuxRender supports emitters and environment light sources. All light sources can be either a constant color, a texture or a user defined spectrum – for example a blackbody color temperature. For optimal realism, it is recommended to use meshes emitting light instead of point or spot lights.
 
-###### _Image by "Asbjørn Heid"._
-
 ![Spectrum](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/a0816929-6c01-4c1b-992c-997f77ad0bf8)
+
+_Image by "Asbjørn Heid"._
 
 Photometric data in the form of IES diagrams can be used to accurately define the light distribution pattern of a light source.
 
@@ -97,9 +97,9 @@ As environment light, one can use a HDR image, a physical sun/sky system, or use
 
 By using light groups, one can output various light situations from a single rendering, or make adjustments to the balance between light  sources in real time. For each light source, intensity and color temperature can be adjusted on the fly.
 
-###### _Image by "psychotron"._
-
 ![Fp06_lightgroups](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/20a50280-e6cb-4c45-b10d-68b5a3146a54)
+
+_Image by "psychotron"._
 
 It is also possible to export the light contributions of each light group as separate passes, as  either low or high dynamic range.
 
@@ -107,9 +107,9 @@ It is also possible to export the light contributions of each light group as sep
 
 LuxRender includes a powerful volume system capable of physically accurate absorption and scattering. Absorption can be defined by  wavelengths or spectral tabulated data as well as RGB values, and scattering supports either single or multiple scattering with user-defined asymmetry.
 
-###### _Image by "Eros"._
-
 ![Volumes_Features](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/7b555b6a-4f11-4c29-a067-59894011bf0b)
+
+_Image by "Eros"._
 
 The volume system is object-based, using the mesh as the volume  bounds. This allows simple setup for internal volumetric effects, such  as subsurface scattering or volumetric color absorption.
 
@@ -119,9 +119,9 @@ The system also allows you to define the volume a ray exits into as it leaves an
 
 Using displacement, detailed shapes and patterns can be rendered with relatively light models. LuxRender supports subdivision, so detailed displacement can be realised on simple meshes.
 
-###### _Image by "Radiance"._
-
 ![Fp06_displacementmap](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/6960fe92-2689-4c54-a2dd-44c5415d77c5)
+
+_Image by "Radiance"._
 
 For fine details, LuxRender also supports micropolygon displacement. This allows displacement to be calculated on the fly as the ray strikes the mesh, rather than performing the calcuations in advance and storing the result in memory. This allows displacement without large memory use.
 
@@ -129,9 +129,9 @@ For fine details, LuxRender also supports micropolygon displacement. This allows
 
 LuxRender features support for cooperative cross-platform network rendering. Whether it is on a local network or over the internet, multiple computers can render together, both on animations and on single images. There is no limit on the number of computers that can work together. LuxRender includes a built in system to queue multiple scene files to render in sequence.
 
-###### _Image by "Enrico Cerica"._
-
 ![Fp06_networkren](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/ad05c55b-a510-41f0-a919-f1b90011e99b)
+
+_Image by "Enrico Cerica"._
 
 Render servers can run a minimal version of LuxRender for maximum efficiency, while the whole render farm can be managed easily using LuxRender's graphical interface. 
 
@@ -139,9 +139,9 @@ Render servers can run a minimal version of LuxRender for maximum efficiency, wh
 
 When working on huge projects with multiple copies of the same object, LuxRender's support for instances significantly lowers memory consumption.
 
-###### _Image by "Phil Beauchamp"._
-
 ![Fp06_instances](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/e685b900-30d4-4bf4-9123-1b6a90db02ce)
+
+_Image by "Phil Beauchamp"._
 
 # Cameras
 
@@ -155,9 +155,9 @@ Apart from the ubiquitous perspective camera, LuxRender supports orthographic an
 
 LuxRender features true motion blur, both for the camera and individual objects. Just animate the camera or object, set the shutter time and you're done. Object movement is described in absolute time rather than simply over the exposure time, allowing real-world control of shutter time and resulting blur strength. Multiple-steps for curved-trail blur is also supported.
 
-###### _Image by "J. Peter Lloyd"._
-
 ![Helicopter](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/71a613d1-2315-429e-94c5-876bf7308f7c)
+
+_Image by "J. Peter Lloyd"._
 
 By setting parameters such as focus distance, f-stop and number of aperture blades, depth of field can be controlled, including true bokeh.
 
@@ -167,9 +167,9 @@ While your rendering is running, you can add post process effects like bloom, gl
 
 Internally, LuxRender stores the result of all light calculations as high dynamic range values. Using either linear or non linear (Reinhard)  tone mapping algorithms, these values can be converted to a ordinary low dynamic range image. This process can be influenced in real time, while a histogram aids in finding optimal settings.
 
-###### _Image by "moure"._
-
 ![Tonemapping_Features](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/ce3808f1-f526-4de6-bce7-89b44027fa3e)
+
+_Image by "moure"._
 
 To minimize the amount of post processing after finishing the rendering, LuxRender can save the output image in various color spaces and any gamma.
 
@@ -189,8 +189,8 @@ LuxRender's virtual film allows you to pause and continue a rendering at any tim
 
 LuxRender is and will always be free software, both for private and commercial use. It is being developed by people with a passion for programming and for computer graphics who like sharing their work. We encourage you to download LuxRender and use it to express your artistic ideas.
 
-###### _Image by "J. Peter Lloyd"._
-
 ![Fp06_license](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/c09e6237-cd9a-4458-bf98-5445dbb1a3a3)
+
+_Image by "J. Peter Lloyd"._
 
 LuxRender is an open source program. The source code of the program is freely available under the terms of the GNU General Public License version 3 as published by the Free Software Foundation.

@@ -12,17 +12,17 @@ Refreshing consumes CPU cycles, so it is always best to minimize the LuxRender G
 
 ## Bloom
 
-###### _No bloom._
-
 ![No_effects](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/3f7256d2-dfeb-4804-9031-a40fdb659056)
 
-###### _Too much bloom._
+_Above: No bloom._
 
 ![Too_much_bloom](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/cb71a483-5b96-478a-b942-3393a9621cad)
 
-###### _A nice amount of bloom._
+_Above: Too much bloom._
 
 ![Good_bloom](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/e0a69ac1-f983-4075-9793-7d3482752197)
+
+_Above: A nice amount of bloom._
 
 Bloom simulates the fuzzy fringe of light that surrounds bright objects in photos, which makes bright spots in the image appear even brighter. It is a fairly simple filter, consisting of just two options: Amount and radius. Amount controls the brightness of the bloom effect, while radius controls how far from the light source the bloom extends. (To be more exact, "amount" adjusts the opacity of the bloom layer, "radius" is the blur radius used when the bloom layer is first computed)
 
@@ -34,17 +34,17 @@ The bloom effect in LuxRender does not have any sort of "mask" or "threshold". T
 
 ## Vignetting
 
-###### _No vignetting._
-
 ![No_effects](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/db91aee6-7aa2-4cd2-afe7-95f1621ed40e)
 
-###### _Vignetting at +0.5._
+_Above: No vignetting._
 
 ![Vig5](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/f2d40c72-e593-4e71-906e-ab270c10e0e3)
 
-###### _Vignetting at -0.5._
+_Above: Vignetting at +0.5._
 
 ![Vig-5](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/904b0e5b-8b4b-476a-81d2-1627cfd01075)
+
+_Above: Vignetting at -0.5._
 
 Vignetting is used to darken or lighten a “ring” around the outside edge of the image. In real life, this often occurs as an undesired imperfection in lens design. Vignetting can also draw focus into the center of the image and is therefore sometimes applied intentionally.
 
@@ -52,17 +52,17 @@ LuxRender’s vignette effect is calculated on the visible image data. It update
 
 ## Chromatic Aberration
 
-###### _No chromatic aberration._
-
 ![No_effects](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/8a0d0941-5b57-4e89-a7c4-f6c1fbee96a9)
 
-###### _Chromatic aberration at .3._
+_Above: No chromatic aberration._
 
 ![C-aberration03](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/a36b5628-2b9c-4692-9180-fbf6ff97249f)
 
-###### _Chromatic aberration at 1. Pay attention to the edge of the back left (platinum) sphere, and the edge and shadow of the front-right sphere._
+_Above: Chromatic aberration at .3._
 
 ![C-aberration1](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/0a1316df-b8ac-42d2-a003-8300fd23042c)
+
+_Above: Chromatic aberration at 1. Pay attention to the edge of the back left (platinum) sphere, and the edge and shadow of the front-right sphere._
 
 Chromatic Aberration is a lens distortion that is caused when a camera lens focuses different wavelengths of light onto different parts of the sensor. It results in a blurring of objects, and colored edges.
 
@@ -70,9 +70,9 @@ Like vignetting, chromatic aberration works on the visible data; you simply enab
 
 ## Glare
 
-###### _The glare effect in action._
-
 ![Glare](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/a3a0fe27-4db4-41ea-bdc6-c2147fb99d6b)
+
+_The glare effect in action._
 
 LuxRender's glare effect adds “stars” to bright objects, which in a real camera is caused by reflection on the lens diaphragm. This effect works on HDR data, and requires you to compute an effect layer first. This usually takes a long time. The effect has an assortment of controls:
 

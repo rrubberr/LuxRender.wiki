@@ -4,12 +4,13 @@ Welcome the ExPhotonMap tutorial! Before we get started, please note that this t
 
 # Examples
 
-###### _Top: Bidirectional + Metropolis sampler. Bottom: ExPhotonMap + Low Discrepancy sampler. Both rendered with halt time = 300._
 ![Bidir_vs_photon](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/e0a7f1fc-cfb2-46ae-a539-04036c905007)
 
-###### _Left: ExPhotonMap + Low Discrepancy/Hilbert sampler. Right: Bidirectional + Metropolis sampler. Both rendered with halt time = 120._
+_Top: Bidirectional + Metropolis sampler. Bottom: ExPhotonMap + Low Discrepancy sampler. Both rendered with halt time = 300._
 
 ![Pool_scene_2min](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/b85f87ee-6d3c-44f6-90e7-6139eee92c62)
+
+_Left: ExPhotonMap + Low Discrepancy/Hilbert sampler. Right: Bidirectional + Metropolis sampler. Both rendered with halt time = 120._
 
 # What ExPhotonMap is, and what it isn't
 
@@ -83,7 +84,7 @@ Number of Photons Used/Max Photon Distance
 
 # Tuning ExPhotonMap
 
-After going for a spin with the default settings, you probably got a few strange artifacts. A very common one is a blotchy appearance to the phenomenon commonly called "ambient occlusion":
+After going for a spin with the default settings, you probably got a few strange artifacts. A very common one is a blotchy appearance to the phenomenon commonly called "ambient occlusion."
 
 ![Amb-occlusion](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/d99fdfc2-aff5-420d-a5dd-0c10ae5caa68)
 

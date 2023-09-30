@@ -83,10 +83,11 @@ The same issue can happen with other glossy or reflective objects.
 
 Low poly count can make the edges black if they are marked as smooth shaded. The fix is to either make the edges sharp (by setting the mesh to "Flat Shading" in Blender) or to subdivide the model. 
 
-###### _Black edges due to "Smooth Shading" on a low-poly object._
-
 ![Lux_test_simple1_blackerr-cut](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/ed1346d8-0514-4a83-8b0c-ab47652e3b16)
 
-###### _Black edges fixed after subdivision._
+_Black edges due to "Smooth Shading" on a low-poly object._
 
 ![Lux_test_simple1_blackerr3ok-cut](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/f0121976-af7a-4773-b105-0f64d4a17c3b)
+
+ _Black edges fixed after subdivision._
+ 
