@@ -41,13 +41,13 @@ Either use:
 
 ### Noise-Aware Setting
 
-To ask Luxrender to automatically focus on noisy area, enable the "noise-aware" option in the sampler settings.
+To ask Luxrender to automatically focus on noisy areas, enable the "noise-aware" option in the sampler settings.
 
 # Fireflies
 
-A setting has been added for firefly rejection. This setting should be available in your exporter, but if it is not, you can add it manually to the scene file. This setting goes in the "Film" area of the .lxs file and shouldn't need to go over 10. In fact, even a setting of 1 wil usually produce great results. There is a small speed hit, but if your scene has fireflies in it, this is worth it. 
+A setting has been added for firefly rejection. This setting is available in LuxBlend25, but you can add it manually to the scene file. This setting goes in the "Film" area of the .lxs file and shouldn't need to go over 10 (consult the included [Scene File Format reference](https://github.com/rrubberr/Flatpak-LuxRender/blob/main/references/scene-file-format.pdf) for details). Even a setting of 1 wil usually produce great results. There is a small speed hit, but if your scene is prone to generating fireflies, this is worthwhile. 
 
-If you are using the metropolis sampler, you can also decrease the "maxconsecrejects" option. It will remove fireflies but will also create a more biased result. 
+If you are using the Metropolis sampler, you can also decrease the "maxconsecrejects" option. It will remove fireflies but will also create a more biased result. 
 
 # Are there any things I should know about material settings? 
 
