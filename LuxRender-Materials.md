@@ -642,3 +642,241 @@ Rough glass with roughness values 0.8, 0.4, 0.1, 0.05 and 0.01:
 
 
 ***
+
+## Mix
+
+![Material_Mix](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/2e7d9ca5-6871-4b02-b276-0af6ea0afe96)
+
+The Mix material is a special material that is used to combine two other materials. Note that it is possible to use one mix material as a component of another mix material. This allows for complex shader combinations. When mixing materials that have interior volume(glass, rough glass and translucent), you need to specify the resulting volume in the mix material.
+
+
+### Material 1
+
+Slot to attach the first component material. 
+
+
+### Material 2
+
+Slot to attach to the second component material.
+
+
+### Mix Amount
+
+This specifies how much each component material contributes to the final result. A mix amount of 0 results in only the first component, 1 results in only the second component, everything else is somewhere in between. The mix amount is also texture-able, to allow the blending to be localized. 
+
+### Example
+
+![Mix_material_examples](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/9272c9d2-0c71-4f94-a1b2-1f3a2377e8ec)
+
+1. Mix of clear glass2 and red velvet. The blue interior color is set in the mix material, not in one of the materials that are about to be mixed.
+
+2. Mix of silver and green rough glass.
+
+3. Mix of black highly glossy and cyan less glossy using a procedural texture as mix amount. Both materials have different procedural bump maps.
+
+4. Mix of glossy blue and glass2 using a procedural texture as mix amount.
+
+
+## Null
+
+![Null_header](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/beee4a2f-c3a0-4dde-be7a-15dfead8a811)
+
+Null is a special material that has no effect whatsoever on the light that strikes its surface. An object using the null material by itself will be invisible. This can be useful for a light that you want to emit without casting a shadow from other lights (remember that it will still be visible, since it emits its own light).
+
+Null can be used with Mix material for two different tasks: 
+
+
+### Opacity
+
+It can be used without a texture to change the opacity of the output material. A mix that is part null will appear sheer, or if turned up high enough, ghostly-transparent. 
+
+
+### Alpha Maps
+
+When the mix amount is controlled by a texture, Null can be used for alpha mapping. In this case, set the null material in slot 1 and the mix amount to 1.0 (some exporters use the texture values directly rather than multiplying by the entered value, so this setting might not matter for all 3D packages)
+
+If you have a PNG with transparency you can use this directly. Create a mix material where the first material is of the "Null" type, and the second material is the visible material. Set "Amount" to 1.0 and select texture and use the PNG file as an imagemap. In the imagemap's "channel" dropdown select "alpha".
+
+Otherwise you can use this procedure:
+
+In this example the mix control [mask] image's black parts will be mapped to invisible so create your mix control image accordingly.
+
+1. Open your base image in your favorite image editor. This tutorial will be using the GIMP.
+2. To make the background invisible make the background black (as stated above, the mix control image's black parts will be mapped to invisible)
+3. Shift+O for Select by color tool and select the black background
+4. Now invert the selection (Ctrl+I) to select everything else
+5. Flood that with white color by selecting the bucket and holding down Shift to fill all colors within the selected area (or it will try and do it color-by-color)
+6. Save it as '<imagename>Mask.jpg'
+7. Set up a mix material
+8. Amount: Set to 1 then select texture and use the '<imagename>Mask.jpg' image you just created
+9. Layer one is Null
+10. Layer two is matte with your original image which will now be masked by your mix control image.
+
+In this example the mix control [mask] image's black parts were mapped to invisible. But this is as long as the Null material is in mat1 slot. If null is in mat2 then white will be invisible.
+
+### Null and Volumes
+
+The null material can also be used with the object volumes feature in LuxRender to create a "volume-only" material. This is because LuxRender uses the regular material settings to define the surface of the material, and the medium settings to define how light is filtered as it moves through the material. Since null defines a surface that has no affect on light whatsoever, the only thing that appears is the color filtering through the object volume. The result is a mesh that looks like smoke or vapor.
+
+At this time, only the surface of a material can emit light, the medium itself cannot. Since the surface of this material is "null", meshes with this material cannot be mesh lights without losing their volume-only appearance.
+
+It is important to note that this technique is for rendering a mesh as a volume. LuxRender can render voxel data as well, assuming a compatible exporter is available, but that is outside the scope of this page.
+
+
+### Options
+
+Null has no parameters of its own. Your exporter may offer emission or volume options, but these are technically not material parameters and are only located there for convenience.
+
+
+### Examples
+
+![Alpha_map](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/4773a18c-967b-4085-bf33-0d4e95c52de3)
+
+Procedural alpha mapping with the blender-voronoi texture.
+
+![Smokeball](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/4a5c8693-0f26-42b0-8217-4c2cd7165bfb)
+
+A volume-only luxball created with null + homogeneous volume.
+
+
+## Glossy Coating
+
+![Material_glossycoating](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/038098c0-7e11-475b-83c5-bc8c75c43de3)
+
+Glossy Coating is an "empty gloss coating" material. It is used to add gloss layers on top of other materials. It is something of a special glossy material that has no base reflector of its own, but rather takes another material node as its base.
+
+
+### Base Material
+
+The material node that forms the base reflector beneath the coat. If you use the matte material, the result will be the same as the regular glossy material. The material specified here can be any material type, including null, mix, layered, or another glossy oating material. The only exception is that the initial node in the chain is not glossy coating, as all glossy coating materials need to have a base material specified. 
+
+
+### Specular Color and IOR
+
+This is the color of the varnish coat. In many real world materials, all color is in the base rather than the gloss, so this color should often be left as gray. (For example, the paint on porcelain is applied before the glaze, so your paint texture should only be on the diffuse channel). Darker colors will make the material less shiny, especially at shallow angles. Optionally, you can specify an index of refraction for the coating material, however this will prevent you from coloring the coating, it will always be gray. This can be useful if you want to specify a specific material making up the coating. For example, a wet floor would have IOR = 1.333, the IOR of water.
+
+
+***
+
+
+A matte grey material and a glossy grey material with black, dark gray, light gray and white specular colors:
+
+![Matte_50glossy_0_033_066_1](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/e42dd357-9000-47d1-be20-00d1206d50c4)
+
+
+***
+
+
+The specular color should not be set higher than about .25, and many everyday materials will have much lower values, such as .03-.05. The IOR and specular color are related via the formula IOR = (sqrt(Ks)+1)/(1-sqrt(Ks)) (Ks is the proper term for specular color). This translates a specular color of .25 to an index of refraction of ~3. A specular color of .05 results in an IOR of approximately 1.6, which is still a bit on the high side. A specular color of 1.0 (full white) results in an IOR of infinity, which is impossible. Even the most extreme meta-materials would only have a specular color of approximately 0.9 (IOR = 40) 
+
+
+### Roughness
+
+This determines how shiny the material is by varying the roughness of microfacets. If your exporter uses the exponent to control roughness, higher values are shinier, with 0 being matte. If your exporter uses the direct roughness control, lower values are shinier, with 0 being a perfect reflector and .8 being matte. Values between .8 and 1 are an unrealistic "super-matte" and should be avoided. To convert exponent to roughness use the following formula: ROUGH = SQRT(2 / (EXPONENT + 2)).
+
+
+***
+
+
+A glossy grey material with exponent 1, 10, 100, 1000 and 10000 (roughness: 0.816, 0.408, 0.140, 0.045, 0.014):
+
+![Exponent](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/13fecb99-d7a4-4a67-ae97-b005d7261a50)
+
+
+***
+
+### Absorption Color and Depth
+
+These allow you to specify the color and depth of light absorption by the varnish. Note that since this is an absorption color, it will seem to work "backwards". Setting it to blue will cause blue light to be absorbed, leaving you with a yellow-orange appearance. To defeat this option, set the color to full black (0.0).
+
+
+***
+
+
+Examples of various absorption settings:
+
+![Absorption-example](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/840e2fb0-4351-481a-9f28-5b6b38715a2a)
+
+
+
+***
+
+
+### Multibounce
+
+The option will simulate light being scattered at the surface by things such as fuzz or fine hair. It is useful when using glossy for a skin or cloth material, and will give a soft, fuzzy appearance.
+
+
+***
+
+
+A multibounce LuxBall:
+
+![Multibounce](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/a3ba3004-d12b-4f90-94d7-3cb9adcbf4b0)
+
+
+***
+
+
+## Layered
+
+![Layers](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/3a3a1a37-854e-4c49-86d1-baf0367c3592)
+
+### Introduction
+
+The layered material is exactly that - a material that is comprised of a number of layers of other materials. As light hits the material it gets reflected/transmitted through the various layers, just like a real layered material.
+
+Note that this is not the same as the mix material. The mix material combines two materials by taking say 90% of the first material and 10% of the second material at the same time - there is no interaction between the materials. The layered material on the other hand simulates the interaction as light bounces between layers. Each layer can have its own bump-map.
+
+The different layers are ordered with Layer 1 being the top-most layer on the side of the normal. If light hits the surface from the back-face (ie, the side opposite the normal) - then it will hit the bottom layer first (ie, Layer 4 if you have 4 layers). Thus the layered material is double sided. If you want to have a glossy material on both sides you need to define something like : rough-glass, matte, rough-glass.
+
+An opacity parameter (defaults to 1.0 - fully opaque) controls how much of the light entering a layer interacts with it. For instance if you have a matte layer, this would normally reflect or absorb all of the light. In the layered mat if you set the opacity to 20%, then 20% of the light will pass through the layer as if it's not there. Note that this 20% will not be scattered but will pass through in a straight line - just like it was mixed with a null material.
+
+Also, the opacity parameter isn't always needed to allow a layer to transmit. For instance a rough-glass layer will still transmit/reflect light with an opacity of 1.0, because it has an inherent transmission property.
+
+The layered mat can reproduce many of the standard LuxRender materials. For instance a glossy material can be created by using a rough-glass layer on top of a matte layer. 
+
+### Limitations
+
+The downside to the layered material is speed. Calculating the way light bounces around between the layers takes time. If all you need is a glossy material - then the standard glossy material is optimized for this - not only will it be much faster, but it will also have less noise (due to optimized sampling).
+
+### Parameters
+
+Currently the layered material accepts 4 layers - although you could put another layered mat in slot 4 to increase this. Here's a sample from the .mat file:
+
+MakeNamedMaterial "mylayered"
+	"string namedmaterial1" ["myroughglass"]
+	"string namedmaterial2" ["mymatte"]
+	"string namedmaterial3" [""]
+	"string namedmaterial4" [""]
+	"float opacity1" [0.75]
+	"float opacity2" [0.50]
+	"float opacity3" [1.0]
+	"float opacity4" [1.0]
+	"string type" ["layered"]
+
+## Channels
+
+See this page for more information on bump and displacement mapping.
+
+![Brick_material](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/524520f9-ec30-4ae3-936b-685793fb6909)
+
+LuxRender's materials can be configured by specifying colors or textures to be used on various channels. Each channel represents a particular material characteristic. Which channels are available depends on the material type. See the specific material pages for details on each material's channels.
+
+## Volumes
+
+Volumes, sometimes also called "mediums" are another property of meshes, in addition to the surface materials described above. They define how light behaves as it moves through transmissive materials, or the space between meshes. Many exporters treat volumes and surface materials as a set, as both contribute to the final appearance of the mesh. See LuxRender Volumes for more information.
+
+## Portals
+
+Portals are special "guides" placed over the windows in interior renderings. They help LuxRender find the light entering the room from outside. For more information, see the Portals page.
+
+## Emission
+
+![Emission](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/42325aba-b357-466a-a2f1-4edbe760c69e)
+
+Mesh objects can be converted into emitters be enabling the emission property for that mesh. While this is technically a mesh property, many exporters treat it as a material property or use a "light" material to designate emitters. Emitting meshes act as a collection of area lights, and will illuminate nearby objects as well as appearing to glow themselves.
+
+Emitting meshes are one of the primary methods of lighting in LuxRender.
+
+For more information, see the LuxRender Lighting page.
