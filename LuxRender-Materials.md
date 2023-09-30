@@ -609,3 +609,36 @@ Index of refraction examples. From left to right, hydrogen gas (1.000132), ice (
 This is the color of light reflected from the surface.
 
 
+***
+
+Rough glass material with RGB all set to 0.0, 0.3, 0.7 and 1.0 for all transmission and reflection combinations. Roughness is 0.075 for all of the images. Note that the bottom left image is an impossibly black material:
+
+![RoughGlassSamples](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/fb297d91-44a3-4d60-ac00-1f18a69fef2b)
+
+
+***
+
+
+### Dispersion
+
+Enables chromatic dispersion to be calculated from the Cauchy B value (see below). Setting this to true will enable chromatic dispersion, aka splitting the spectrum into a rainbow of colors. Be warned this is an intensive effect that will greatly increase the number of samples (and photons, if applicable) that are needed! 
+
+
+### Cauchy B
+
+This is the B value to Cauchy's equation. (The value specified under IOR will be used for n).
+
+
+### Roughness
+
+This determines how clear the material is by varying the roughness of microfacets. If your exporter uses the exponent to control roughness, higher values are more transparent, with 0 being a matte glass surface. If your exporter uses the direct roughness control, lower values are clearer, with 0 being a perfectly reflective and transmissive surface like the glass and glass2 materials, and .8 being matte. Values between .8 and 1 are an unrealistic "super-matte" and should be avoided.
+
+
+***
+
+Rough glass with roughness values 0.8, 0.4, 0.1, 0.05 and 0.01:
+
+![Rough_glass_roughness](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/dafb1cf3-5acd-4633-ad17-b90e3894856c)
+
+
+***
