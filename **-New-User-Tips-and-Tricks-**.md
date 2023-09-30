@@ -4,7 +4,7 @@ If you don't know where to start, then head over to the Flatpak-LuxRender [Code 
 
 Next, grab Flatpak-LuxBlend25 from its respective [GitHub page](https://github.com/rrubberr/Flatpak-LuxBlend25).
 
-## Important Information about Scale
+### Important Information about Scale
 
 It must be reiterated that LuxRender tries to simulate how light behaves in the real world. So, do yourself a favor and check your scale. As an example, 1 Blender unit = 1 meter, so your glass of water is actually 5 meters tall. 
 
