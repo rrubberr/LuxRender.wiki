@@ -65,3 +65,18 @@ Chromatic aberration at .3.
 ![C-aberration1](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/0a1316df-b8ac-42d2-a003-8300fd23042c)
 
 Chromatic aberration at 1. Pay attention to the edge of the back left (platinum) sphere, and the edge and shadow of the front-right sphere.
+
+## Glare
+
+LuxRender's glare effect adds “stars” to bright objects, which in a real camera is caused by reflection on the lens diaphragm. This effect works on HDR data, and requires you to compute an effect layer first. This usually takes a long time. The effect has an assortment of controls:
+
+* Amount - This controls how quickly the brightness of the "star arms" falls off along their length
+* Blades - number of spikes each star has. if this is an odd number, it will be multiplied by 2. Also, all values 3 and below appear the same, as 6 spikes (3x2).
+* Radius - the size of each star
+* Threshold - the minimum brightness a pixel must have to be used for the effect. Lowering this will increase processing time, and setting it much lower than .85 or .9 often ends up looking pretty silly anyhow. However, dimmer scenes may need a lower threshold, so start with a high threshold such as .8, and lower it if the you want the effect from dimmer areas.
+
+As with bloom, changing any settings other than amount will require you to recompute the layer, so set them first, then hit compute. 
+
+![Glare](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/a3a0fe27-4db4-41ea-bdc6-c2147fb99d6b)
+
+The glare effect in action.
