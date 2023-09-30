@@ -24,16 +24,10 @@ There are 3 different types of volume materials. All 3 are general-purpose "uber
 
 Clear is a simple volume that features refraction and absorption but no scattering. It is primarily meant to be used with clear materials, such as colored glass. It can also be used to add some extra realism to translucent material (subsurface absorption) with little performance cost. However, this is not true subsurface scattering and may not look correct, especially when blocking bright light sources.
 
-
-***
-
 ![Glass2_example_lucy](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/4c1afa31-83e3-4f03-b588-1b0804aaf2d2)
 
 
 The clear medium used with the glass2 material.
-
-***
-
 
 It has two properties, an index of refraction and an absorption color.
 
