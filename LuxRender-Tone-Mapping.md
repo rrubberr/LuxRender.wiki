@@ -174,7 +174,7 @@ Kodak Gold 200.
 
 The histogram is a tool to analyze the result of tone mapping. It schematically displays how bright pixels in the tone mapped image are.
 
-![histogram](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/8f9a4e4b-c0be-48dc-b379-17d503093891)
+![histogram](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/d55e75a0-a2da-4699-ac46-fdbd64899fc6)
 
 The histogram is divided in three parts by two vertical lines. On the bottom of the graph, there is a gradient going from black (on the left) to white (on the right). The vertical height of the graph indicates how many pixels will have a brightness corresponding to the brightness of the gradient.
 
