@@ -34,11 +34,11 @@ Motion blur of an object.
 
 Motion blur of the camera.
 
-## Alternate Method: Subframes
+# Alternate Method: Subframes
 
 The only way to overcome current limitations of LuxRender motion blur (short of postprocessing in graphics editor) is using subframes -- most like some other renderers implement motion blur, e.g. Blender Internal Renderer. Subframes are additional keyframe positions for the moving/deforming object between the starting and final position. More the subframes, more fluent (less discreet) will be the motion in the resulting image.
 
-### How to do it
+## How to do it
 
 Lets say you're going to use 10 subframes. Then between the first and the final position of object movement add 10 intermediate frame positions. For each subframe you can freely transform an object or deform its shape, but do this subtly to not have discreteness.
 
@@ -48,7 +48,7 @@ In the exporter of your choice set Halt SPP to 0.1 or 0.15 of the desired SPP fo
 
 Or alternately perform an export only of each subframe after the first, then change the name to match that of the original frame and then render, this will negate the need to merge flm files, but will prevent you from further rendering of the subframes if you find it is not enough. 
 
-### Limitations
+## Limitations
 
 With this approach you can workaround all current LuxRender limitations like no motion blur for emitters. However fast moving objects may require quite a lot of subframes and even then some discreteness (individual frames) will be visible. 
 
