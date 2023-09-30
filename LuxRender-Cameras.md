@@ -26,15 +26,11 @@ The alternative method (and only one available in LuxBlend25) is to define an f-
 
 Focus distance is the distance between the imaginary plane in the scene that will be in focus and the camera imaging plane. You can either use an object or a distance to set the focus distance. An easy way to use this feature in Blender is to create an Empty object, place it where you want the camera to focus and select it in Depth of Field box. 
 
-***
-
 ![Lens_radius_demo](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/dfa30de6-6035-45e1-876e-597111a25d99)
 
 _Various lens radius settings, from left to right: 0, .05, .1._
 
 _Note that for the different examples, the focus distance is the green sphere in the front. As the lens radius increases, the background becomes more blurry. Lens radius setting is not currently available in LuxBlend25._
-
-***
 
 ![DOF_demo](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/d3b8e9da-0f50-44e3-abbe-52ef2acb8d92)
 
@@ -42,15 +38,11 @@ _Various f-stop settings, from left to right: .5, 1.5, and 4._
 
 _Note that for the different examples, the focus distance is the green sphere in the front. As the F-stop is increased the background objects become more in focus._
 
-***
-
 ![Camera_Uniform_Bokeh_Power_0_10_100](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/ce1bd880-c5ba-4cae-88b8-035c1b01780e)
 
 _Uniform depth of field light distribution across the bokeh disk at power settings of 0, 10, and 100, with a six bladed iris._
 
 _Note that the power setting has little or no effect on the uniform distribution parameter, remaining uniform._
-
-***
 
 ![Camera_Exponential_Bokeh_Power_0_1_10](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/7ee22240-cc53-4230-bb8e-ba824195f87f)
 
@@ -58,23 +50,17 @@ _Exponential depth of field light distribution across the bokeh disk at power se
 
 _Note that at the power setting of 0 the lens closely mimics the light distribution of a catadioptric lens._
 
-***
-
 ![Camera_Inverse_Exponential_Bokeh_Power_0_1_10](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/f09fe1f6-70c8-407d-a19f-74e963d50a73)
 
 _Inverse Exponential depth of field light distribution across the bokeh disk at power settings of 0, 1, and 10, with a six bladed iris._
 
 _Note that this is simply the inverse of the exponential setting, and that higher power settings closely mimic a catadioptric lens._
 
-***
-
 ![Camera_Gaussian_Bokeh_Power_0_1_10](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/25777c64-f60e-43ea-a86d-75f9be1a0ff1)
 
 _Gaussian depth of field light distribution across the bokeh disk at power settings of 0, 1, and 10, with a six bladed iris._
 
 _Note that the power setting has little or no effect on the non-uniform distribution of light across the bokeh disk._
-
-***
 
 ![Camera_Inverse_Gaussian_Bokeh_Power_0_1_10](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/b3eb5cd9-338b-4c3a-86c7-9af0f5ab0ab4)
 
