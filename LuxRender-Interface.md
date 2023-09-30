@@ -107,4 +107,76 @@ The triangle on the right hand side of each title bar allows you to collapse or 
 
 * Lens Effects - Allows you to apply various lens effects to the image, such as bloom and vignetting. These are best applied when the render is finished, as some are quite time consuming to apply.
 
-* Noise Reduction - Allows you to apply noise reduction to the output. As with lens effects it's best to apply these when the render is finished. 
+* Noise Reduction - Allows you to apply noise reduction to the output. As with lens effects it's best to apply these when the render is finished.
+
+
+## Light Groups Tab
+
+This tab is a part of the side pane of the render tab. It contains controls to adjust the light group parameters for any light groups in the scene. See the Light Groups page for more information on how to use light groups.
+
+## Refine Brush Rab
+
+This tab allows you to brush areas of the image that are most important. LuxRender will focus its effort to render that area more than its surroundings. The Apply button must be pressed for any change to have an effect.
+
+* Add Importance Pen - Allows you to brush areas that are important.
+
+* Sub. Importance Pen - Allows you to subtract areas that have been brushed.
+
+* Pen size - Adjusts the size of the brush.
+
+* Pen strength - Adjusts the intensity of the brush. Higher values produces harder strokes.
+
+* Overlay opacity - Adjusts the visual appearance of the brushed areas. Useful when the white overlay is too bright.
+
+* Reset - Removes all brush strokes and reverts to having everything equally important in the render.
+
+* Undo - Undoes the last brush stroke.
+
+* Apply - Every time you use a brush, this button has to be pressed before LuxRender implements the changes. 
+
+
+## Advanced Tab
+
+This tab has somewhat verbose information about the renderer and film settings.
+
+
+## Network Tab
+
+This tab allows you to connect or disconnect network servers and shows you information about any connected ones. See the Network rendering page for more info.
+
+## Log Tab
+
+This tab shows log messages that are shown during the rendering process, including: 
+
+* Warnings about incorrect usage.
+
+* Information about loaded bitmap images.
+
+* Information about progress of the rendering progress.
+
+* Information about writing output messages.
+
+
+## Status Bar
+
+The status bar, located at the bottom, displays information about the state of your rendering; from left to right: 
+
+* Status of LuxRender at this moment (rendering, paused, stopped.. etc).
+
+* Activity: what LuxRender is doing (rendering or tonemapping).
+
+* Progress bar when the render is timed. 
+
+The Statistics portion of the status bar shows the following information:
+
+* Total rendering time that has passed.
+
+* CPU threads used for rendering.
+
+* "S/p" stands for "Samples per pixel" and is the average number of samples calculated per pixel of the output image.
+
+* "S/s" stands for "Samples per second" and is an instantaneous measure of your current rendering speed.
+
+* "C/s" stands for "Contributions per second" and is a measure of the number of light bounces.
+
+* "Eff" stands for efficiency of the rendering process. 250% means there's on average 2.5 light contributions per sample. If this number is very low (below 100%), LuxRender has a hard time finding the light and it may help to try different rendering settings.
