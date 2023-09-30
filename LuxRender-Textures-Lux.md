@@ -86,7 +86,63 @@ This texture creates a grid of dots, each of which has a 50% chance of being dis
 
 ## FBm
 
+![Procedural_FBm](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/3e2eec9c-09fe-4e69-a37d-484266924ea4)
+
 The FBm (fractal Brownian motion) texture generates fractal noise, which is very suitable for use as a bump map.
+
+### Parameters
+
+* roughness: the noise roughness - low values generate smooth shapes, higher values add detail.
+* octaves: the range of noise frequencies - higher values create more detailed patterns.
+
+## Harlequin
+
+![Procedural_harlequin](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/6fdd626b-6606-4718-9072-06ef7d21cd22)
+
+This texture assigns a color to each face, which can be useful for checking mesh subdivisions.
+
+## Marble
+
+![Procedural_marble](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/f2c28c0a-d86c-4728-ba69-c0d8d2fde946)
+
+The marble texture generates a marble pattern by distorting a layer pattern.
+
+### Parameters
+
+* octaves: the range of noise frequencies.
+* roughness: the amount of noise.
+* noisescale: the scale of the noise.
+* variation: additional variation in the pattern by offsetting through the marble layers.
+
+## Mix
+
+![Texture_mix](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/fb6af9cc-d189-4bfe-b829-a69ab4372013)
+
+The mix texture mixes textures by taking the average of their color values. The proportion between the two source textures can be defined by the user.
+
+## Scale
+
+![Texture_scale](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/4feb460b-9827-489d-a299-4def44f80e88)
+
+The scale texture mixes textures by multiplying their color values, where black is zero and white is one. 
+
+## UV
+
+![Procedural_uv](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/515929ad-7176-475b-8e14-4b0e11ff560f)
+
+The UV procedural texture is intended to clearly display UV mapping. A red gradient is used for the U direction, while a green gradient indicates the V direction.
+
+## Windy
+
+![Procedural_windy](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/05c78af6-6c60-45d4-93eb-729b280f9458)
+
+The windy (or windy waves) texture is intended as a bump map or displacement map for waves. It is based on the FBm material and does not have any adjustable parameters.
+
+## Wrinkled
+
+![Procedural_wrinkled](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/40f5f52b-9e87-4dcd-9df1-c948650e0c86)
+
+The wrinkled texture generates turbulence noise, which is very suitable for use as a bump map.
 
 ### Parameters
 
