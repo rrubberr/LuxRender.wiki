@@ -71,3 +71,19 @@ The downside of having LuxRender calculate the texture's values is that your 3d 
 Many of the procedural textures are fully three dimensional, which means that regardless of the shape of an object, they will always fit perfectly at edges.
 
 Procedural textures are not filtered or anti-aliased. This is hardly ever a problem as the user can keep the specified frequencies within acceptable limits.
+
+## Blender Procedurals
+
+LuxRender includes an implementation of most of Blender's procedural texture options.
+
+## LuxRender Procedurals
+
+In addition to the Blender procedural textures, LuxRender has many procedural textures of its own. These also include special textures for mixing or altering other textures, namely the mix, scale, band, and multi mix textures.
+
+## Spectrum Textures
+
+The spectrum textures are a set of color textures that define an actual light spectrum rather than an RGB color (which is converted to a spectrum later). They are mainly used for absorption and emission, but can be used on any color field if desired.
+
+## Fresnel Textures
+
+The fresnel textures are special textures for defining optical properties.

@@ -18,7 +18,7 @@ Compared to Microdisplacement, Loopsubdivision does its thing before any actual 
 
 * Offset. This setting acts like a shrink/fatten modifier.
 
-## Examples
+# Examples
 
 ![Loop_displacement_map](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/066bdd0b-5445-4ce1-a641-dbdb21133064)
 
