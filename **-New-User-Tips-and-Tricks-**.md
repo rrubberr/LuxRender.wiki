@@ -85,8 +85,8 @@ Low poly count can make the edges black if they are marked as smooth shaded. The
 
 ![Lux_test_simple1_blackerr-cut](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/ed1346d8-0514-4a83-8b0c-ab47652e3b16)
 
-Black edges due to "Smooth Shading" on a low-poly object.
+###### _Black edges due to "Smooth Shading" on a low-poly object._
 
 ![Lux_test_simple1_blackerr3ok-cut](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/f0121976-af7a-4773-b105-0f64d4a17c3b)
 
-Black edges fixed after subdivision.
+###### _Black edges fixed after subdivision._
