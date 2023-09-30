@@ -63,4 +63,3 @@ Explanation: Render slaves can only run one job at a time. If you have one alrea
 Cause: Data could not be transferred for some reason, usually because the cache directory was not writeable.
 
 Explanation: Network slaves receive scene data from the master, such as textures, PLY/STL files, etc. These are cached locally. Luxconsole by default will try and use the directory it was launched from for this. You can specify a different directory with the --cachedir flag 
-

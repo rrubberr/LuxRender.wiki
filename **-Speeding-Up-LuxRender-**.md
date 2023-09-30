@@ -24,4 +24,4 @@ The Russian Roulette technique offers two modes: probability and efficiency. The
 
 So, if you're using Russian Roulette in efficiency mode, which is the default, then the darker the material, the shorter the average depth, and thus the quicker LuxRender can start on a new sample.
 
-In addition, the lower average depth helps to prevent fireflies since low probability events that are accepted will have to be scaled up to compensate for all the other low probability events that were not accepted. 
+In addition, the lower average depth helps to prevent fireflies since low probability events that are accepted will have to be scaled up to compensate for all the other low probability events that were not accepted.
