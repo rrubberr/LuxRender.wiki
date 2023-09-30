@@ -37,7 +37,7 @@ The clear medium used with the glass2 material.
 
 It has two properties, an index of refraction and an absorption color.
 
-## Absorption Color (Sigma_A)
+### Absorption Color (Sigma_A)
 
 The absorption color determines how light is lost as it passes through the volume. This defines an attenuation rate, meaning that the color will be become more dark and saturated the farther it travels through the volume. It also means that this color control will seem to work "backwards". If you specify the raw absorption color as red, it will remove red light, leaving you with a cyan volume.
 
@@ -64,7 +64,7 @@ Saturation of absorption color. From left to right the saturation is 0.0, 0.5, 0
 ***
 
 
-## Index of Refraction
+### Index of Refraction
 
 The refractive properties are defined by the Fresnel value. It can accept a constant IOR value, or you can define more complex datasets with the fresnel textures.
 
@@ -142,13 +142,13 @@ An example of various values for sigma_s when used for atmospheric effects. Ceil
 ***
 
 
-## Technical Info
+### Technical Info
 
 Technically speaking, scattering color (also known as sigma_s) and absorption (also known as sigma_a) aren't so much colors, as probability values. To help understand them, you can think of them more simply as not being colors, just values or shades of grey. As a ray travels through the volume, one of two things can happen to it at any time. It can either be absorbed (losing its energy and disappearing) or it can be scattered (reflecting out in another direction). Sigma_a and sigma_s are the respective probabilities of these events occurring over a given travel distance. The higher they are, the shorter (on average) a ray needs to travel through the volume before an event occurs. For example, raising sigma_a increases the chance the average ray will be absorbed, thus darkening the volume. Raising sigma_s increases the chance of a scattering event, causing the volume to appear brighter and more dense.
 
 As to why these are colors values, that becomes simple to explain: they are wavelength dependent. Rather than being a constant value for all frequencies of light, they allow different values for different colors of light. For example, making sigma_a yellow increases the chance that yellow light will be lost compared to other colors, causing the volume to take on the color of the remaining light (in this case, it's yellow's complement, purple). 
 
-## Scattering Asymmetry (G)
+### Scattering Asymmetry (G)
 
 The asymmetry value is a number between -1 and +1 that determines if the scattering is primarily forward (light is scattered in the same direction as the ray was traveling) or backwards (light is scattered back towards where the ray came from). Positive values are more forward scattering (best for clear particles), negative values are more backward scattering (best for opaque particles). 0 is isotropic, meaning the light is scattered evenly in all directions.
 
