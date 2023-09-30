@@ -73,6 +73,6 @@ Tuning SPPM is much easier than tuning ExPhotonMap, this is due to the nature of
 
 Getting good results with SPPM depends a lot on scene scale. The start radius is directly related to the scene scale. The larger the scene the smaller the photon size will be.
 
-## Example: Rendering a studio shot of a diamond ring.
+## Example: Rendering a studio shot of a diamond ring
 
 LuxRender is physically based. That means, if you want good results you should model things to actual real world dimensions. The problem with that is, if you put a 2cm ring with a 4mm diamond in a room that is 5x5 meters with lights, the initial actual real world size of the photons will be so small that it would be nearly impossible to actual render the caustics effectively. This is because the start radius of the photons is linked to the very large room (overall bounding box of the entire scene) the very small ring is in. Bidirectional + Metropolis does not care and will render the scene regardless. If we put the ring in a smaller studio setting, let's say the equivalent of using a piece of copy paper with a small light nearby, the real world size of the starting photon radius will be large enough to render the scene properly and will then be able to, over time, reduce enough to display sharp caustics. 
