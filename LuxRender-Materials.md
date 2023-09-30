@@ -531,3 +531,81 @@ Glass with decreasing reflection color. Transmission color remains constant at 0
 ![Glass_with_decreasing_transmission_color](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/e2545f2c-9e5e-4a7b-a2c4-cc3491743abf)
 
 Glass with decreasing transmission color. Reflection color remains constant at 0.9. IOR: 1.52. Transmission colors used: 0.9, 0.7, 0.5 and 0.2.
+
+
+## Glass2
+
+![Glass2_header_360x360](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/426d9e80-ec76-4dbc-8e26-13fe14746f48)
+
+Glass2 is an updated version of the basic glass material. It is the recommended material for glass, crystals, gemstones, transparent plastics and clear liquids.
+
+It takes its properties almost entirely from the volume assigned to the object using it. It does not even have its own color or index of refraction. Since it takes its IOR from the object's volume properties, it is able to understand the IOR between surfaces to some degree, and due to the nature of the volume system this allows for more specific and technical optical properties than are possible with the older glass material. 
+
+### Architectural
+
+![Glass2_architectural_180x180](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/2a94215a-8429-4ac1-a2fb-31285309b2c6)
+
+This option disables refraction during transmission. The effective result is that transmission will appear as though the glass had an IOR of 1.0, while reflections will use the specified IOR. The resulting glass will show only the transmission/reflection colors, volumes effects, and reflections, and is not terribly realistic. However, it won't look much different for a thin sheet of glass such as a window, and it will render much faster, as there is less to compute.
+
+There are several other important features to architectural mode, besides reducing the necessary calculations of the material. Because there is no refraction during transmission, architectural glass is transparent to shadow rays and alpha, neither of which is the case in non-architectural mode. This is especially important for window glass. Because it is transparent to shadow rays, it is possible to perform direct light sampling through the window to outside light sources, greatly improving the render efficiency. And because it reflects but still propagates alpha, it allows you to have realistic interior reflections and absorption on the windows, while still being able to composite in a backdrop for the view outside of the window.
+
+
+### Dispersion
+
+
+***
+
+
+Glass prism using the Cauchy Fresnel texture. IOR: 1.52, Cauchy B: 0.01:
+
+![Dispersion_prism](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/b830d681-2ea0-4b8a-827b-e85626846739)
+
+
+***
+
+
+This enables chromatic dispersion, which is ignored otherwise. Chromatic dispersion is the splitting of the spectrum into a rainbow of colors, such as from a prism. Be warned this is an intensive effect that will greatly increase the number of samples (and photons, if applicable) that are needed! When using dispersion, it is recommended that the volume have a Fresnel texture type other than "constant" as constant does not supply enough information to calculate dispersion accurately. 
+
+
+### Glass vs. Glass2
+
+LuxRender also contains a "Glass" material which has its own color and IOR values that it will use. Glass can be used with volumes as well, however it will ignore the IOR, and will still add its own transmission color unless this was set to 1.0 (full white).
+
+In most cases, Glass and Glass2 will be similar in appearance, given the same volume, and IOR settings on the Glass material and the volume being similar. However, Glass2 can accurately calculate the relative index of refraction between two surfaces (such as water in a glass), which Glass requires to be done manually with a 3rd mesh and the user calculating the relative IOR value by hand. The volume system allows for its mediums to be given more specific and technical IOR data than the Glass material, such as using the Sellmeier equation, so Glass2 technically can handle light more accurately than Glass.
+
+On the other hand, since the Glass2 material does not define its own surface, it lacks the Glass material's option for things such as a separate reflection color (for painted surfaces) or using a thin film coating. Depending on your exporter, it may also be more work to set up Glass2 when you just want some generic glassy surface for an object off to the side of the frame.
+
+
+### Example of Glass2 IOR Handling
+
+![Luxball_in_waterglass](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/623bf2dd-7c3c-4549-b7b7-37598653ca31)
+
+This image demonstrates the glass2 IOR handling. There are mainly four different interfaces in this scene (air/glass, glass/water, air/water, and water/LuxBall). You only have to define the volumes (air, water, glass, LuxBall) with the specified IOR. Assign them to the interior, exterior slot respectively in the material for the interfaces. The IOR handling of the glass2 material calculates the right relative IOR.
+
+
+## Rough Glass
+
+![Roughglass_header-360x360](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/4d744c3e-533f-418f-a0d8-b3c4da7f6aa2)
+
+The Rough Glass material represents a rough dielectric surface. It works well for frosted glass and some kinds of ice.
+
+### IOR
+
+The index of refraction for the material. This value determines the overall appearance of the material, and should be set according to the material you are trying to simulate.
+
+
+***
+
+Index of refraction examples. From left to right, hydrogen gas (1.000132), ice (1.31), common crown glass (1.519), heavy flint glass (1.805), and diamond (2.41):
+
+![Ior_param_line](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/38ca8ac0-308d-4fae-bbf2-d87cce087f0a)
+
+
+***
+
+
+### Reflection Color
+
+This is the color of light reflected from the surface.
+
+
