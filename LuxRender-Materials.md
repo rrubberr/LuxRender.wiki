@@ -12,6 +12,8 @@ This page contains an overview of the material types. Information about specific
 
 ## Matte
 
+![Material_matte](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/ec685c8b-a876-45af-a3e8-5566541e43a7)
+
 Matte is LuxRender's most basic material. It represents a dull, diffuse surface. It is very quick and efficient to render, so it works well for background objects such as walls. It can represent dull surfaces such as matte plastic, clay, concrete, unpolished stone, and drywall. 
 
 
@@ -53,6 +55,8 @@ The Lambertian model does not consider the roughness of the surface. This makes 
 
 
 ## Matte Transluscent
+
+![Material_matte_translucent](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/09dc5417-c412-48f7-b01d-a5f6bbc23e75)
 
 Matte Translucent is an extension of the matte material that also allows for transmission of light through the material. As its name implies, it is not shiny and transmitted light will obscure details. It is somewhat slower to render than plain matte due to the added calculations. It is well suited to plastic lamp covers, where glossy translucent would simply add calculation time, as well as dull polymers, some dull organic materials (such as cheese or banana peels) and some kinds of textiles (those that are not sheer or shiny).
 
@@ -108,6 +112,8 @@ The Lambertian model does not consider the roughness of the surface. This makes 
 
 
 ## Glossy
+
+![New_glossy](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/e5736740-3e06-4756-98ae-108682ad6d38)
 
 The Glossy material represents a diffuse surface with a varnish coat. It is well suited to most plastics, lacquered wood, glazed ceramics (porcelain/tile), and wet surfaces. With the "multibounce" option enabled, the material will have a soft appearance, mimicking the scattering by fuzz or hair, making it well suited to rendering many types of cloth. It is slower to render than matte however, and can impact render times if used for a large surface such as a floor.
 
@@ -196,6 +202,8 @@ A multibounce LuxBall:
 
 ## Glossy Translucent
 
+![Material_matte_translucent](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/3f24e1ce-a282-4cfd-adf3-a7c49a310fad)
+
 Glossy Translucent represents a diffuse surface with both a transmission component AND a varnish coat. It is effectively a combination of glossy and matte translucent. Remember that as a result of this, it is the slowest to render of the four "basic" materials, you should use it only when you need both transmission and glossiness. This material is well suited to most organic materials, including skin, internal organs, leaves, eyes, milk, ketchup, alien slime, etc. It can also work well for soap, and certain plastics.
 
 Note: Glossy translucent does not have matte translucent's "energy conserving" option, it acts as though it was always on. So transmission will always be calculated based on the leftover light from the reflection steps.
@@ -258,3 +266,105 @@ A multibounce luxball, using the basic glossy material:
 ### Two-Sided
 
 This option will enable a second set of specular color, absorption, and roughness controls for the back face of the material, that is, the side opposite the normal. This is useful for planar surfaces and open meshes, such as leaves or textiles. Many of these items are much less glossy on the back, this option allows for that. If this option is left off, the back face will use the same settings as the front face. 
+
+
+## Metal2
+
+![Material_metal](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/e6c4b40a-ae58-4f49-b5c7-da6105ca8bcd)
+
+The Metal2 material is an upgraded version of the old metal material. Rather than accepting simply presets or measured data, Metal2 simply has a generic Fresnel input that allows simple loading of both measured and arbitrary NK values. The Fresnel color texture can help by generating an NK profile to give a particular color, allowing simple custom colors and reflection color texturing.
+
+
+### Fresnel
+
+Defines the NK curve used by the metal. This can be a constant value, although it is more useful to supply one of the Fresnel textures. The Fresnel color texture can be used to give custom colors to the metal. The Fresnel name texture can load presets and measured data files in the Sopra or Luxpop formats. Some exporters have an option to auto-generate a Fresnel color or Fresnel name texture to simplify the configuration of measured data and custom colors.
+
+
+### Roughness
+
+This determines how shiny the material is by varying the roughness of microfacets. If your exporter uses the exponent to control roughness, higher values are shinier, with 0 being matte. If your exporter uses the direct roughness control, lower values are shinier, with 0 being a perfect reflector and .80 being matte. Values between .80 and 1 are an unrealistic "super-matte" and should be avoided. 
+
+
+***
+
+
+Varying roughness values for the metal2 material, using the fresnelname texture's aluminum preset. From left to right, roughness = .01, .05, .20, .40, and .80. Exponent = 19998, 798, 48, 10.5, and 1:
+
+![Metal_rough_line](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/0bcca461-6098-4de0-ad4c-abff34e8eed1)
+
+
+***
+
+
+## Shiny Metal
+
+![Material_shiny_metal](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/9bd33c73-10ec-4895-9972-3390a1e08f23)
+
+The Shiny Metal material represents a generic base metal with a polish coat. It is suited to any sort of generic polished metal. It is difficult to use for dull metals since the roughness effect only works on the polish coat.
+
+
+### Reflection Color
+
+This is the color of the metal base, it will determine the color of direct reflections. Note that this is not affected by the roughness value. 
+
+
+***
+
+
+Shiny metal with various reflection colors:
+
+![Shiny_metal_with_various_reflection_colors](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/575c09a9-3d88-4f6b-973f-3f479e24b7cf)
+
+
+***
+
+
+### Specular Color
+
+This is the color of the polish coat, it controls the color of the highlights. You can set it to 0 to defeat the polish coat, leaving you with the mirror material. This component IS affected by the roughness value.
+
+
+***
+
+Shiny metal with various specular colors. Dark grey (default), light grey, red, yellow and black (no polish coat):
+
+![Shiny_metal_with_various_specular_colors](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/6d9d5b22-a24c-467a-8087-3f311dc52048)
+
+
+***
+
+
+### Roughness
+
+This determines how shiny the polish coat (specular component only) is by varying the roughness of microfacets. If your exporter uses the exponent to control roughness, higher values are shinier, with 0 being a dull coating. If your exporter uses the direct roughness control, lower values are shinier, with 0 being a perfect reflector and .8 being a dull coating. Values between .8 and 1 are an unrealistic "super-dull-coating" and should be avoided.
+
+
+***
+
+
+Shiny metal with roughness values 0.8, 0.4, 0.2, 0.1 and 0.05:
+
+![Shiny_metal_roughness](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/830d8d03-e06b-46b5-8da9-9dea7b4ebd4d)
+
+
+***
+
+
+### Thin Film
+
+![Shinymetal_thinfilm](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/34babe9b-e003-4bbf-8d56-3e89ca120f65)
+
+This allows you to define a film coating under the polish. This usually results in a rainbow colored reflection. It has two controls, a depth and IOR. The IOR should match that of your film material (Cleaning solution, which can leave such a film behind, has an IOR of ~1.3-1.35, due to being almost entirely water). You can vary the thickness to achieve the desired effect if you do not know the exact amount. Thickness of several hundred nm will result in the most pronounced effect.
+
+
+### Shiny Metal vs. Glossy
+
+The Shiny Metal and Glossy materials both simulate a base material with a glassy coating on top of it. (in technical terms, a base reflector with a dielectric coat). The difference is that Glossy has a matte base, while Shiny Metal has a mirror-like metallic base. One can think of it in this sense: 
+
+* Glossy = coated Matte material
+
+* Glossy Translucent = coated Matte Translucent material
+
+* Shiny Metal = coated Mirror material. 
+
+(That is not entirely how it works in the LuxRender core, but it is close enough for most material configuration needs) 
