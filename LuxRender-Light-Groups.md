@@ -10,7 +10,11 @@ Light groups are intended to help setting up the right mix of lights, but for an
 
 The normal procedure for creating light groups is to select each light object (or mesh emitter) and assign it to a group. In the example shown below, we have a scene with lights from the sun, TV and some incandescent lamps, assigned to the groups "sun", "tv" and "spots". When exported and rendered, the light groups interface can be accessed by clicking the "LightGroups" tab. 
 
-## The Interface
+# The Interface
+
+![Light_groups](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/6d1294dc-bd84-48ff-8456-3e6240aea901)
+
+_Light groups interface._
 
 * When viewing the "LightGroups" tab in LuxGUI, you should see a panel for each light group in the scene.
 
@@ -26,28 +30,24 @@ The normal procedure for creating light groups is to select each light object (o
 
 * Black Body Temperature: This check box and slider also allow you to modify the color of the light group, this time with a temperature setting. Note that this slider is not the same as the one in the exporter; it adds to the effect. Think of it as a fine tuner for the lights' temperature.
 
-### Light Groups Interface
-
-Light groups interface.
-
-![Light_groups](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/6d1294dc-bd84-48ff-8456-3e6240aea901)
-
-Lamps light source.
+# Example
 
 ![Lightgroups_combined](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/4dcb6af0-0117-47de-bd6e-b797df1356c7)
 
-Light groups interface.
+_Combined Image._
+
+![Lightgroups_tv](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/30d88e61-fb10-4c40-bf0d-f8112af836f7)
+
+_Combined image._
 
 ![Lightgroups_lamps](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/a4b914e8-7b98-46a2-8f17-7203018203d5)
 
-Sun light source.
+_Lamps light source._
 
 ![Lightgroups_sun](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/bc2b7148-26ac-47ce-9146-4fab9e7ddf25)
 
-Sun light source, adjusted color temperature.
+_Sun light source._
 
 ![Lightgroups_sun2](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/04b11749-fa1c-48ea-9e76-542d1b44270a)
 
-Combined image.
-
-![Lightgroups_tv](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/30d88e61-fb10-4c40-bf0d-f8112af836f7)
+_Sun light source, adjusted color temperature._

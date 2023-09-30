@@ -2,9 +2,9 @@
 
 LuxRender includes a strand primitive to allow for efficient rendering of large collections of thin strands, such as hair, fur, grass, etc. It loads sets of curves in the Cemyuskel hair format and tessellates them at load time. Since the strands produce actual geometry, they can use normal materials and support all lighting effects, including reflections, refractions, shadows, and global illumination, including from each other (for example, self-shadowing)
 
-In a typical workflow, a hair system within the 3D package will be used to generate a collection of strand-curves representing each hair. The LuxRender exporter will create the necessary hair file and shape definition. Note that this hair file is in binary format, and there is only a single shape definition exported, so the time to export this data should be minimal.
-
 # Settings
+
+In a typical workflow, a hair system within the 3D package will be used to generate a collection of strand-curves representing each hair. The LuxRender exporter will create the necessary hair file and shape definition. Note that this hair file is in binary format, and there is only a single shape definition exported, so the time to export this data should be minimal.
 
 ## Tesselation Options
 
@@ -56,10 +56,10 @@ Adaptive solid builds hairs into cylinders and adaptively tessellates them base 
 
 # Examples
 
-Fur strands are emitted from a plane that is using an image map as diffuse texture. The fur gets the same color as the image map.
-
 ![Tiger_fur](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/34af8253-6f4b-4770-bf62-02ec0666ad5f)
 
-Fur strands on the hat piece get the color from an image map and the furs on the tail piece get the color from a procedural texture.
+_Fur strands are emitted from a plane that is using an image map as diffuse texture. The fur gets the same color as the image map._
 
 ![Fur_hat](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/b7dd422a-1911-457d-9671-0879974277f2)
+
+_Fur strands on the hat piece get the color from an image map and the furs on the tail piece get the color from a procedural texture._

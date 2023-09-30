@@ -61,4 +61,3 @@ On non-Windows systems, it is possible to pass multiple files to LuxConsole by s
 Let's say, for example, you have 4 render nodes, at the IP addresses 192.168.0.105, 192.168.0.106, 192.168.0.107, and 192.168.0.108. You have loaded all the scene files for the animation into the folder /Shared/render_out. You want 192.168.0.105 to be the master. You can start slaves on the other machines, then SSH into 192.168.0.105 and execute this command:
 
 ./luxconsole /Shared/render_out/*.lxs -u 192.168.0.106 -u 192.168.0.107 -u 192.168.0.108 
-

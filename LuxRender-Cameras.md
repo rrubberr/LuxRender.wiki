@@ -8,7 +8,7 @@ _Perspective, orthographic and environment camera._
 
 # Perspective Camera
 
-The perspective camera is a camera type that is similar to cameras in most 3d packages: it does create a perspective image out of a three dimensional scene, but it does not aim to represent the imperfections and distortions that lenses of photo cameras typically create.
+The perspective camera is similar to cameras in most 3D packages: it does create a perspective image out of a three dimensional scene, but it does not aim to represent the imperfections and distortions that lenses of photo cameras typically create.
 
 ## Field of View
 

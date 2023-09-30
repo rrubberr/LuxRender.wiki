@@ -57,7 +57,7 @@ Note: for all of these menu entries (except the 'Batch Process') you must first 
 
 * Pause - this pauses the rendering process.
 
-* Stop - this stops the rendering process. If you resume after stopping, the render will restart (instead of continuing).\
+* Stop - this stops the rendering process. If you resume after stopping, the render will restart (instead of continuing).
 
 The functionality of this menu can also be accessed by using the buttons at the top left of the render tab. 
 

@@ -48,4 +48,4 @@ If you're running low on disk space, an alternative is to merge the flm's indivi
 
 Rendering and merging may be best handled by a small script.
 
-If you're using a high number of frames (for something like your initial picture try around 500-1000 frames), you should be able to set haltspp to a very low number. Try 10 first. If you're not satisfied, just render the animation again and merge the resulting flm's from the two runs. If you wish to render the second run at a higher haltspp, you can do so as long as ALL the frames in the second run are rendered with the new haltspp. 
+If you're using a high number of frames (for something like your initial picture try around 500-1000 frames), you should be able to set haltspp to a very low number. Try 10 first. If you're not satisfied, just render the animation again and merge the resulting flm's from the two runs. If you wish to render the second run at a higher haltspp, you can do so as long as ALL the frames in the second run are rendered with the new haltspp.

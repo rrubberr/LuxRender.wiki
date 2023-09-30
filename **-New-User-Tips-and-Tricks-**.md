@@ -90,4 +90,3 @@ _Black edges due to "Smooth Shading" on a low-poly object._
 ![Lux_test_simple1_blackerr3ok-cut](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/f0121976-af7a-4773-b105-0f64d4a17c3b)
 
  _Black edges fixed after subdivision._
- 
