@@ -367,4 +367,167 @@ The Shiny Metal and Glossy materials both simulate a base material with a glassy
 
 * Shiny Metal = coated Mirror material. 
 
-(That is not entirely how it works in the LuxRender core, but it is close enough for most material configuration needs) 
+(That is not entirely how it works in the LuxRender core, but it is close enough for most material configuration needs)
+
+
+## Mirror
+
+![Material_mirror](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/366b1e11-2f0a-4ebb-b34e-29b06eee766c)
+
+The Mirror material represents a perfectly specular mirror. It's a handy shortcut for adding a mirror to your scene. It is simply Shiny Metal without the microfacet-polish coat.
+
+### Reflection Color
+
+This is the color of the mirror. Adjusting it will control the apparent "brightness" of the "mirror world." A value of around .55-.65 is a good starting point. 
+
+
+### Thin Film
+
+This allows you to define a film coating on top of the polish. This usually results in a rainbow colored reflection. It has two controls, a depth and IOR. The IOR should match that of your film material (Cleaning solution, which can leave such a film behind, has an IOR of ~1.3-1.35, due to being almost entirely water). You can vary the thickness to achieve the desired effect if you do not know the exact amount. Thickness of several hundred nm will result in the most pronounced effect.
+
+
+***
+
+
+Mirror material with a thin film coating starting at a thickness of 10nm and continuing until 2500 nm. Notice that as the film thickness exceeds 700 nm greater thickness are required to see any noticeable change. The IOR is 1.333 (water):
+
+![Mirror_ThinFilm_10-2500nm](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/881d46a8-0cb4-4d65-b40f-59a87d152287)
+
+
+***
+
+
+## Glass
+
+![Glass_header-360x360](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/12b2e8f8-efe9-4e21-a4b3-faba9ed5852d)
+
+The glass material represents a smooth dielectric substance. It works well for materials such glass, crystals, clear liquid, transparent plastic, and gemstones.
+
+
+### IOR
+
+The index of refraction for the material. This value determines the overall appearance of the material, and should be set according to the material you are trying to simulate.
+
+
+***
+
+Index of refraction examples. From left to right, hydrogen gas (1.000132), ice (1.31), common crown glass (1.519), heavy flint glass (1.805), and diamond (2.41):
+
+![Ior_param_line](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/38ca8ac0-308d-4fae-bbf2-d87cce087f0a)
+
+
+***
+
+
+### Reflection Color
+
+This is the color of light reflected from the surface.
+
+
+### Transmission Color
+
+This is the color that light will be filtered to after being transmitted. For perfectly clear glass, set both reflection and transmission colors to 1.0. The color given here will be applied to the material uniformly, you may wish to derive the color from the objects volume instead. (or use the glass2 material, which uses the volume for nearly everything).
+
+### Cauchy B
+
+This is the B value to Cauchy's equation. (The value specified under IOR will be used for n) Setting this to anything other than 0 will enable chromatic dispersion, aka splitting the spectrum into a rainbow of colors. Be warned this is an intensive effect that will greatly increase the number of samples (and photons, if applicable) that are needed!
+
+
+***
+
+
+Glass prism. IOR: 1.52, Cauchy B: 0.01;
+
+![Dispersion_prism](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/9d0fe5d3-2e15-4815-8257-2624a59e39cc)
+
+
+***
+
+
+### Architectural
+
+This option disables refraction during transmission. The effective result is that transmission will appear as though the glass had an IOR of 1.0, while reflections will use the specified IOR. The resulting glass will show only the transmission/reflection colors, volumes effects, and reflections, and is not terribly realistic. However, it won't look much different for a thin sheet of glass such as a window, and it will render much faster, as there is less to compute.
+
+There are several other important features to architectural mode, besides reducing the necessary calculations of the material. Because there is no refraction during transmission, architectural glass is transparent to shadow rays and alpha, neither of which is the case in non-architectural mode. This is especially important for window glass. Because it is transparent to shadow rays, it is possible to perform direct light sampling through the window to outside light sources, greatly improving the render efficiency. And because it reflects but still propagates alpha, it allows you to have realistic interior reflections and absorption on the windows, while still being able to composite in a backdrop for the view outside of the window. 
+
+
+***
+
+
+Glass with architectural option disabled(left) and enabled(right). IOR: 1.52:
+
+![Glass_architectural](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/47d372d9-e768-452a-9c04-d41b0332f6e4)
+
+
+***
+
+
+Glass sheet with architectural option disabled (two left) and enabled (two right);
+
+![Glass_sheet_architectural](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/b35a1a05-7f7b-41ed-bbe8-abf987cb833c)
+
+
+***
+
+
+### Thin Film
+
+This allows you to define a film coating on top of the glass. This usually results in a rainbow colored reflection. It has two controls, a depth and IOR. The IOR should match that of your film material (Cleaning solution, which can leave such a film behind, has an IOR of ~1.3-1.35, due to being almost entirely water). Refer to the image below to gain the desired effect. 
+
+
+***
+
+Glass material with a thin film coating starting at a thickness of 10nm and continuing until 2500 nm. Notice that as the film thickness exceeds 500 nm greater and greater thicknesses are required to see any noticeable change. The IOR is 1.333 (water):
+
+![Glass_ThinFilm_10-2500nm](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/e18e793f-7304-4ebb-9815-19e96b079ee4)
+
+
+
+***
+
+
+### Glass vs. Glass2
+
+LuxRender also contains as "Glass2" material which functions essentially as an "empty shell" for a volume. This volume then gives the material its IOR, as well colors in the form of absorption and scattering. It is important to remember that the Glass material can use volumes for absorption and scattering as well, it will simply use its own IOR value, and the reflection and transmission colors will still be used. This is the same way you would use volumes with the other transparent/translucent materials.
+
+In most cases, Glass and Glass2 will be similar in appearance, given the same volume, and IOR settings on the Glass material and the volume being similar. However, Glass2 can accurately calculate the relative index of refraction between two surfaces (such as water in a glass), which Glass requires to be done manually with a 3rd mesh and the user calculating the relative IOR value by hand. The volume system allows for its mediums to be given more specific and technical IOR data than the Glass material, such as using the Sellmeier equation, so Glass2 technically can handle light more accurately than Glass.
+
+On the other hand, since the Glass2 material does not define its own surface, it lacks the Glass material's option for things such as a separate reflection color (for painted surfaces) or using a thin film coating. Depending on your exporter, it may also be more work to set up Glass2 when you just want some generic glassy surface for an object off to the side of the frame.
+
+### Examples
+
+![Glass_with_various_colors_non_volumetric](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/3b05df8c-5495-4f91-bf6b-e34ff5ea160c)
+
+Glass with various colors using reflection and transmission color and no volumes. IOR: 1.52
+
+1. Clear glass. Reflection and transmission is both set to full white.
+
+2. Red glass. Reflection and transmission use same color.
+
+3. Green glass. Reflection and transmission use same color.
+
+4. Blue glass. Reflection and transmission use same color.
+
+5. White-red glass. Reflection is full white and transmission is using a white-red procedural texture. Note that the red color is for the most part at the back side of the glass, i.e where the light ray exits the glass, since the texture is set at the transmission channel.
+
+![Glass_with_various_colors_volumetric](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/13b7df1b-c7b5-4b6d-972c-c4ebb672d5d5)
+
+Glass with various colors using volumes. IOR: 1.52
+
+1. Red volume. Reflection and transmission colors are set to full white.
+
+2. Yellow volume. Reflection and transmission colors are set to full white.
+
+3. Green volume. Reflection and transmission colors are set to full white.
+
+4. Reflection color is blue and transmission color is full white, using a green volume.
+
+5. Reflection color is full white. Transmission color and volume are blueish-pink.
+
+![Glass_with_decreasing_reflection_color](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/80bf063f-53d3-414f-be18-68cb00f4cb24)
+
+Glass with decreasing reflection color. Transmission color remains constant at 0.9. IOR: 1.52. Reflection colors used: 0.9, 0.7, 0.5 and 0.2.
+
+![Glass_with_decreasing_transmission_color](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/e2545f2c-9e5e-4a7b-a2c4-cc3491743abf)
+
+Glass with decreasing transmission color. Reflection color remains constant at 0.9. IOR: 1.52. Transmission colors used: 0.9, 0.7, 0.5 and 0.2.
