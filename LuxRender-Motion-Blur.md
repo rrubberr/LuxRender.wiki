@@ -8,7 +8,7 @@ Simply animate your object normally, and enable motion blur in your exporter. if
 
 Other people find it's easier to get the movement right if you animate the object over a number of frames so it moves at real-world speeds. No matter the method, motion blur will always use the motion over a single frame.
 
-## Limitations
+### Limitations
 
 At this time, motion blur doesn't support mesh deformations (modifications to the mesh shape), but only object transformations (moving, scaling, and rotating).
 
@@ -17,22 +17,19 @@ However, there is a workaround for these limitations which is described in "Alte
 ## Settings
 
 * Shutteropen. This is a float telling luxrender when to open the camera shutter.
-
 * Shutterclose. This is a float telling luxrender when to close the camera shutter. Longer duration between shutter open and close means more blur.
-
 * Shutterdistribution. This is a string telling LuxRender what kind of blur to apply. Valid values are "gaussian" and "uniform".
-
 * Subdivisions. Most exporters will also configure a number of steps to use. Internally, motion blur is set via special animated transform, listing the objects transformation at several points in time. This setting will configure the number of points in time set for each object. At least 2 subdivisions (three steps in total when adding the initial step) are required for curved trails.
 
-## Example
+# Example
 
 ![Motion_blur](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/56e5e789-effe-4fd2-aad3-1bf1bc5ead09)
 
-Motion blur of an object.
+_Motion blur of an object._
 
 ![Motion_blur_camera](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/75a38ae4-269d-474d-9965-b06b4ee08ec7)
 
-Motion blur of the camera.
+_Motion blur of the camera._
 
 # Alternate Method: Subframes
 
@@ -51,4 +48,3 @@ Or alternately perform an export only of each subframe after the first, then cha
 ## Limitations
 
 With this approach you can workaround all current LuxRender limitations like no motion blur for emitters. However fast moving objects may require quite a lot of subframes and even then some discreteness (individual frames) will be visible. 
-

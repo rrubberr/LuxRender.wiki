@@ -18,4 +18,4 @@ Extra care has to be taken when using baked normal maps. In order to prevent sea
 
 The normalmap texture acts a special float texture, and can be mixed with other float textures using the mix, scale, band, and multi mix textures to produce complex bump maps. Multi mix can be especially useful if you want a light procedural bump/height map on a surface that you also baked down a normal map for. You can attach both textures to a multi mix texture, and set the weight of the bump/height map to something small, such as .001, and leave the normal map weight at 1, as described above.
 
-Please note that the normalmap texture returns zero when it's not used as a bump map. 
+Please note that the normalmap texture returns zero when it's not used as a bump map.

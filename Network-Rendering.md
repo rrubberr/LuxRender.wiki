@@ -4,7 +4,7 @@ LuxRender has the built-in functionality to render on networks, so that multiple
 
 When using network rendering, it is important to make sure that the same version of LuxRender is installed on all computers. 
 
-## Network Rendering (Local Network)
+# Network Rendering (Local Network)
 
 The basic concept of network rendering with LuxRender involves one managing computer (or master) and one or more rendering servers (or slaves). The client sends the rendering job to the servers, receives the result of the rendering at regular time intervals and displays the combined result.
 
@@ -48,7 +48,7 @@ The "--useserver" (or "-u") also supports an extended format in order to define 
 
 luxconsole -u 192.168.1.248:10001 -u 192.168.1.19 -t 2 fullcornell-metropolis.lxs 
 
-## Network Render (Over the Internet)
+# Network Render (Over the Internet)
 
 Network rendering over the internet works in the same way as on a local network, with the exception that one should use a proper IP address instead of an address on the local network.
 

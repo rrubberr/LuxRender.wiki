@@ -93,9 +93,7 @@ Within the lowdiscreapancy sampler there are various pixel samplers, which contr
 Pixelsampler
 
 * The linear pixelsampler completes one row of pixels each one with [pixelsamples] number of samples taken before moving on. Then the next row is sampled and so on.
-
 * The tile pixelsampler renders a 32x32 pixel square using linear before moving on to the next square to the right, when the end of the row is reached it moves down to the next row of 32x32 pixel squares. Should perform slightly better than "linear" due to cache coherency.
-
 * The hilbert pixel sampler renders smaller squares of pixels and crawls around the image. It starts in the upper left, moves right, then down, once it is near the bottom it swings right again, then back up, once at the top it moves to the right again then down to the bottom and finishes the very bottom when it gets there. It's kind of a zigzag pattern that resembles the flight path of a drunken butterfly. Should perform slightly better than "tile" due to cache coherency. 
 
 Pixelsamples
@@ -237,26 +235,22 @@ Note that ExPhotonMap does not use an irradiance cache for final gathering, and 
 Direct photons
 
 * The target number of direct light photons.
-
 * These are deposited where a light ray hits a surface directly after leaving the light source. You will need a lot of these, but they generally fill pretty quick. The default 1 million is fine in most cases. 
 
 
 Indirect photons
 
 * The target number of photons for soft indirect light.
-
 * These are deposited from light rays that bounced off another surface prior to landing. This map is the one that your global illumination solution will be computed from, for the most part. For most scenes 500,000-1,000,000 is recommended, although some scenes don't need that many and others need more. Light rays that bounced from a very glossy surface are considered reflection caustics, and are dealt with by the caustic photon map. 
 
 Caustic photons
 
 * Target number of photons for reflection and refraction caustics
-
 * These are left by light rays that passed through a glass material or bounced off a highly glossy surface prior to landing. In most cases, these are not common paths and hence they will fill slowly. Accurate caustics can still take over 1,000,000 caustic photons though, so be careful with the glass materials. If your scene contains no glass and mostly dull materials, this map will not be able to fill and LuxRender should give up on it after 15 seconds or so. You can avoid this and shut off caustics entirely by setting this value to 0. Note that if you set 0 caustic photons and you do have glass in your scene, it will cast a solid shadow. 
 
 Radiance photons
 
 * Target number of final gather photons
-
 * A special photon map storing the outgoing radiance (surface brightness) of a point, used to shortcut final gather calculation. 
 
 Number of Photons Used/Max Photon Distance
@@ -270,9 +264,7 @@ Max depths
 Final Gathering/Gather Angle/Samples
 
 * Final gathering will make LuxRender perform a more thorough (though also more biased) rendering pass. Instead of using the photon map directly, it will at each camera ray hit point shoot a set of secondary rays. It will then use the radiance photon map at these secondary hit points to estimate how much light reaches the camera ray's hit point, and use this to determine the overall light contribution for that camera ray.
-
 * "Gather angle" deals with the problem that some photon contributions at those secondary hit points could in fact be impossible: the photons could be bouncing off in a completely different direction than towards the camera hit point. In order to filter out those photons they will be rejected if the angle between their direction and the direction to the camera hit point is too large. The "gather angle" parameter defines this value. 5-10 degrees is a good starting point. Wider angles can speed up rendering by allowing fewer final gather samples, but increase bias: it will make some surfaces strangely (and incorrectly) bright. Too low values may reject too many photons leading to uneven lighting.
-
 * The last final gathering parameter, samples, is simply the number of secondary rays that will be fired at each intersection. The default is 32, which works well most of the time, although many scenes can get by with less, which will increase render speed substantially. If you increase the number of gather samples substantially you could decrease the gather angle somewhat in order to get a less blurry estimation. Gather angle vs samples is something of a balance between accuracy and speed, it can be adjusted how you like. 
 
 Rendering mode
@@ -302,9 +294,7 @@ Parameters
 Max eye depth
 
 * Maximum recursion depth for eye-ray/hitpoint tracing. These rays will continue until they hit a diffuse surface (and are thus able to store a hitpoint) or they reach this depth. 
-
 Max photon depth
-
 * Maximum recursion depth for light/photon tracing. 
 
 Start radius
@@ -357,15 +347,15 @@ Experimental "Instant Global Illumination" integrator. It will automatically pla
 
 The volume integrator handles calculation of light paths through volumes. The best choice will depend on the contents of your scene. 
 
-## Multi
+### Multi
 
 The multi volume integrator allows a ray to scatter as many times as it needs to until the ray is terminated by the surface integrator. This behavior can be slow, but is necessary for heavy-scattering effects such as SSS. Multi offers the best quality, but can result in unreasonably poor performance if a large portion of your image contains scattering volumes (such as fog). 
 
-## Single
+### Single
 
 The single volume integrator allows only single scattering for volume calculations. This means a ray will scatter once in a given volume, and then no more. This is a useful shortcut for atmospheric effects, since these are normally lightly-scattering volumes that cover the entire scene, and can be very slow to calculate with multi. 
 
-##Emission
+### Emission
 
 Emission is the simplest volume integrator, it will calculate only absorption and emission. It does not calculate scattering. If you are using the "homogeneous" or "heterogeneous" mediums, you will need to use a different volume integrator to get results from it. 
 
@@ -377,7 +367,7 @@ Typically, a sample contributes to multiple pixels, with most of it contribution
 
 ![Filters_SincMitchellBoxGaussian](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/c080bf3a-0c0d-459b-8f9c-8f790265f13a)
 
-Comparison of filters: Sinc, Mitchell, box and Gaussian.
+_Comparison of filters: Sinc, Mitchell, box and Gaussian._
 
 Choosing the right filter influences the sharpness and smoothness of the rendering, although the difference between various filters is subtle. Differences in rendering time are negligible. Using the Mitchell filter with default settings is generally a good and safe choice. However since it has negative lobes (the filter contains negative values), it may produce artifacts if the scene contains small but strong reflections light sources. In this case the gaussian filter may be a better choice.
 
@@ -385,23 +375,22 @@ Choosing the right filter influences the sharpness and smoothness of the renderi
 
 The accelerator is used to figure out which objects do not need to be taken into account for the calculation of a ray. It is a way of "compiling" the scene into a format that can be rendered faster.
 
-## QBVH
+### QBVH
 
 This accelerator is a modified bounding volume hierarchy accelerator that has 4 children per node instead of two and uses SSE instructions to traverse the tree. It uses much less memory than a kd-tree while providing an equivalent or better speed. In LuxRender, QBVH has much better SSE-optimization than KD-Tree, and as a result will be faster in almost all cases.
 
-If you aren't sure which accelerator to use, QBVH is probably the best choice. 
+If you aren't sure which accelerator to use, QBVH is probably the best choice.
 
-## SQBVH
+### SQBVH
 
 Variant of QBVH with spatial-split support. SQBVH offers better performance, but uses more memory and takes longer to build. It has the same parameters as QBVH.
 
-## KD-Tree
+### KD-Tree
 
 Also known as "tabreckdtree", this accelerator is fairly fast, but is more memory-hungry than QBVH and not as well SSE-optimized.
 
-A kd-tree uses only splitting planes that are perpendicular to one of the coordinate system axes. This differs from BSP trees, in which arbitrary splitting planes can be used. In addition, in the typical definition every node of a kd-tree, from the root to the leaves, stores a point.[1] This differs from BSP trees, in which leaves are typically the only nodes that contain points (or other geometric primitives). As a consequence, each splitting plane must go through one of the points in the kd-tree. kd-trees are a variant that store data only in leaf nodes. It is worth noting that in an alternative definition of kd-tree the points are stored in its leaf nodes only, although each splitting plane still goes through one of the points. 
+A kd-tree uses only splitting planes that are perpendicular to one of the coordinate system axes. This differs from BSP trees, in which arbitrary splitting planes can be used. In addition, in the typical definition every node of a kd-tree, from the root to the leaves, stores a point.[1] This differs from BSP trees, in which leaves are typically the only nodes that contain points (or other geometric primitives). As a consequence, each splitting plane must go through one of the points in the kd-tree. kd-trees are a variant that store data only in leaf nodes. It is worth noting that in an alternative definition of kd-tree the points are stored in its leaf nodes only, although each splitting plane still goes through one of the points.
 
-## None
+### None
 
-It is possible to not use an accelerator, and simply brute-force the scene. This is not recommended in actual production use. 
-
+It is possible to not use an accelerator, and simply brute-force the scene. This is not recommended in actual production use.

@@ -13,7 +13,6 @@ This tool works by drawing an overlay over the rendered image, on which one can 
 There are two drawing tools:
 
 * The Add Importance Pen is used to indicate areas that need to be focused on.
-
 * The Subtract Importance Pen can be used to remove (or partially remove) areas that have been drawn with the Add Importance Pen. 
 
 The cursor icon contains a plus sign when using the Add Importance Pen and a minus sign when using the Subtract Importance Pen.

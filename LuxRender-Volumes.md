@@ -16,8 +16,6 @@ In some cases having the volume continue behind the plane is desired, such as us
 
 LuxRender always requires objects to have a surface material defined. If you want a "volume only" object, such as for a cloud or smoke simulation container, add a null material to the surface to make it transparent. 
 
-# Volume Types
-
 There are 3 different types of volume materials. All 3 are general-purpose "uber" shaders, just with varying complexity.
 
 # Clear
@@ -27,11 +25,11 @@ Clear is a simple volume that features refraction and absorption but no scatteri
 ![Glass2_example_lucy](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/4c1afa31-83e3-4f03-b588-1b0804aaf2d2)
 
 
-The clear medium used with the glass2 material.
+_The clear medium used with the glass2 material._
 
 It has two properties, an index of refraction and an absorption color.
 
-## Absorption Color (Sigma_A)
+### Absorption Color (Sigma_A)
 
 The absorption color determines how light is lost as it passes through the volume. This defines an attenuation rate, meaning that the color will be become more dark and saturated the farther it travels through the volume. It also means that this color control will seem to work "backwards". If you specify the raw absorption color as red, it will remove red light, leaving you with a cyan volume.
 
@@ -39,52 +37,27 @@ Since this is very counter-intuitive for many people, a special texture type is 
 
 It is also possible to set absorption using measured data, via the tabulateddata texture type. This should be attached to the absorption color channel without using color at depth. If your file uses a unit other than meters for distances, the absorption color output should be scaled to compensate using the scale texture.
 
-
-***
-
-
-Depth of absorption. From left to right the depth of absorption is 10m, 1m, 10cm, 1cm, and 1mm:
-
 ![ClearVolume_depth](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/98b0b042-adc0-47c1-ad52-1bbd34385d86)
 
-
-***
-
-Saturation of absorption color. From left to right the saturation is 0.0, 0.5, 0.9, 0.999 and 1.0:
+_Depth of absorption. From left to right the depth of absorption is 10m, 1m, 10cm, 1cm, and 1mm._
 
 ![ClearVolume_saturation](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/13f2878c-cdb5-49e0-a8eb-61c7f137dc1f)
 
+_Saturation of absorption color. From left to right the saturation is 0.0, 0.5, 0.9, 0.999 and 1.0._
 
-***
-
-
-## Index of Refraction
+### Index of Refraction
 
 The refractive properties are defined by the Fresnel value. It can accept a constant IOR value, or you can define more complex datasets with the fresnel textures.
 
 Not all materials support volume refraction. In fact, in LuxRender 1.3 (and previous versions), the only material that will use it is glass2, all others either do not account for refractions in the first place, or have their own simple IOR settings that will be used instead.
 
-
-***
-
-
-Index of refraction examples. From left to right, hydrogen gas (1.000132), ice (1.31), common crown glass (1.519), heavy flint glass (1.805), and diamond (2.41):
-
 ![Ior_param_line](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/f3c027e9-3953-4151-a6c9-7969b4097cab)
 
-
-
-***
-
-
-The clear medium used with the roughglass material. Model courtesy of Stanford Computer Graphics Lab:
+_Index of refraction examples. From left to right, hydrogen gas (1.000132), ice (1.31), common crown glass (1.519), heavy flint glass (1.805), and diamond (2.41)._
 
 ![Bunny](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/11d73976-d797-46b4-80be-3a6a665b12bd)
 
-
-
-***
-
+_The clear medium used with the roughglass material. Model courtesy of Stanford Computer Graphics Lab._
 
 # Homogeneous
 
@@ -97,64 +70,37 @@ IMPORTANT: Atmospheric scattering is very light. To simulate it efficiently, you
 
 Homogeneous uses the same index of refraction and absorption parameters as the clear volume. In addition to those, it has two extra parameters, scattering color and scattering asymmetry.
 
-## Scattering Color (Sigma_S)
+### Scattering Color (Sigma_S)
 
 The scattering color determines the color and density of the particles. Higher values are denser. This control can also affect the color of your volume, but that will be determined primarily by the absorption color:
 
-
-***
-
-
-Left: colored absorption with gray scattering. Right: colored scattering with gray absorption. Both use RGB .1-.1-.9:
-
 ![Volume-color](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/379cdca0-35fb-4432-b42f-09439049bb62)
 
-
-***
-
-
-The effect of absorption depths and scattering scales on a material with colored absorption:
+_Left: colored absorption with gray scattering. Right: colored scattering with gray absorption. Both use RGB .1-.1-.9._
 
 ![Volumes](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/c47abef3-6583-4033-ad3a-3f620f7c1ea0)
 
-
-***
-
+_The effect of absorption depths and scattering scales on a material with colored absorption._
 
 While the scattering color has red, green, and blue values, it is not strictly an RGB float like other color fields. You can specify values higher than 1. In fact, for heavy interior volumes you will often need to use values in the 30-100 range, or even higher. For atmospheric effects, a value of about .1 is plenty, and may even be too much. To help deal with this wide range of values, some exporters will present you with a set of RGB values and a "scale factor" that the RGB values will be multiplied by. So if you want a final coefficient around 100 with a blue tint, you could set the scale factor to 100, and use .9, .9, 1.0 as the RGB values. This will result in the final coefficient of 90, 90, 100. 
 
-
-***
-
-
-An example of various values for sigma_s when used for atmospheric effects. Ceiling is approximately 2m high. Absorption set to leave light at 90% intensity at 40m. Sigma_s values, from left to right: 0.001, 0.01, 0.05, 0.1, 1.0:
-
 ![Volumes](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/845bb99d-be66-433d-895e-3be4828082c4)
 
+_An example of various values for sigma_s when used for atmospheric effects. Ceiling is approximately 2m high. Absorption set to leave light at 90% intensity at 40m. Sigma_s values, from left to right: 0.001, 0.01, 0.05, 0.1, 1.0._
 
-
-***
-
-
-## Technical Info
+### Technical Info
 
 Technically speaking, scattering color (also known as sigma_s) and absorption (also known as sigma_a) aren't so much colors, as probability values. To help understand them, you can think of them more simply as not being colors, just values or shades of grey. As a ray travels through the volume, one of two things can happen to it at any time. It can either be absorbed (losing its energy and disappearing) or it can be scattered (reflecting out in another direction). Sigma_a and sigma_s are the respective probabilities of these events occurring over a given travel distance. The higher they are, the shorter (on average) a ray needs to travel through the volume before an event occurs. For example, raising sigma_a increases the chance the average ray will be absorbed, thus darkening the volume. Raising sigma_s increases the chance of a scattering event, causing the volume to appear brighter and more dense.
 
 As to why these are colors values, that becomes simple to explain: they are wavelength dependent. Rather than being a constant value for all frequencies of light, they allow different values for different colors of light. For example, making sigma_a yellow increases the chance that yellow light will be lost compared to other colors, causing the volume to take on the color of the remaining light (in this case, it's yellow's complement, purple). 
 
-## Scattering Asymmetry (G)
+### Scattering Asymmetry (G)
 
 The asymmetry value is a number between -1 and +1 that determines if the scattering is primarily forward (light is scattered in the same direction as the ray was traveling) or backwards (light is scattered back towards where the ray came from). Positive values are more forward scattering (best for clear particles), negative values are more backward scattering (best for opaque particles). 0 is isotropic, meaning the light is scattered evenly in all directions.
 
-
-***
-
 ![LuxWiki_Volume_Asymmetric_Scattering](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/f04a3eae-5310-43cd-a133-006556a42403)
 
-Light passing through a volume that back-scatters blue at -0.25 and forward-scatters red at 0.25. Light traveling from left to right, views are from the back(left), top, and front(right), respectively.
-
-
-***
+_Light passing through a volume that back-scatters blue at -0.25 and forward-scatters red at 0.25. Light traveling from left to right, views are from the back(left), top, and front(right), respectively._
 
 # Heterogeneous
 
@@ -168,7 +114,6 @@ There are several textures to support the heterogeneous medium by providing data
 
 The heterogeneous volume has the same properties as the homogeneous volume, with one extra setting, step size.
 
-## Step Size
+### Step Size
 
 Step size defines the spacing between the ray-marching sub paths, in meters. Smaller steps will show greater volume detail, but are slower to render. Setting too large of steps may result in a blocky or noisy appearance of the volume.
-
