@@ -119,18 +119,88 @@ The system also allows you to define the volume a ray exits into as it leaves an
 Image by "Eros".
 
 
+# Subdivision and Displacement 
 
-![Fp06_cameras](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/abb1106d-a1df-4919-bc98-d1107e0b6068)
-![Fp06_denoise](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/3996fa4c-5287-4e61-a2c6-f4bdc6427445)
+Using displacement, detailed shapes and patterns can be rendered with relatively light models. LuxRender supports subdivision, so detailed displacement can be realised on simple meshes.
+
 ![Fp06_displacementmap](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/6960fe92-2689-4c54-a2dd-44c5415d77c5)
-![Fp06_fleximage](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/f00c2d5f-f435-4dfe-a633-b97595e3b8d9)
-![Fp06_instances](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/e685b900-30d4-4bf4-9123-1b6a90db02ce)
-![Fp06_license](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/c09e6237-cd9a-4458-bf98-5445dbb1a3a3)
 
+For fine details, LuxRender also supports micropolygon displacement. This allows displacement to be calculated on the fly as the ray strikes the mesh, rather than performing the calcuations in advance and storing the result in memory. This allows displacement without large memory use.
+
+Image by "Radiance".
+
+
+# Queuing and Network Rendering
+
+LuxRender features support for cooperative cross-platform network rendering. Whether it is on a local network or over the internet, multiple computers can render together, both on animations and on single images. There is no limit on the number of computers that can work together. LuxRender includes a built in system to queue multiple scene files to render in sequence.
 
 ![Fp06_networkren](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/ad05c55b-a510-41f0-a919-f1b90011e99b)
 
+Render servers can run a minimal version of LuxRender for maximum efficiency, while the whole render farm can be managed easily using LuxRender's graphical interface. 
+
+Image by "Enrico Cerica".
+
+# Instances
+
+When working on huge projects with multiple copies of the same object, LuxRender's support for instances significantly lowers memory consumption.
+
+![Fp06_instances](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/e685b900-30d4-4bf4-9123-1b6a90db02ce)
+
+Image by "Phil Beauchamp".
+
+
+# Cameras
+
+Apart from the ubiquitous perspective camera, LuxRender supports orthographic and environment cameras. Using the orthographic camera, one can easily render a front or top view of a model, which can be very convenient for architects. The environment camera can be used to produce 360° panoramas or to produce HDR environment maps for image based lighting. 
+
+![Fp06_cameras](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/abb1106d-a1df-4919-bc98-d1107e0b6068)
+
+Image by "Radiance".
+
+
+# Motion Blur, Depth Of Field and Lens Effects
+
+LuxRender features true motion blur, both for the camera and individual objects. Just animate the camera or object, set the shutter time and you're done. Object movement is described in absolute time rather than simply over the exposure time, allowing real-world control of shutter time and resulting blur strength. Multiple-steps for curved-trail blur is also supported.
+
 ![Helicopter](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/71a613d1-2315-429e-94c5-876bf7308f7c)
+
+By setting parameters such as focus distance, f-stop and number of aperture blades, depth of field can be controlled, including true bokeh.
+
+While your rendering is running, you can add post process effects like bloom, glare, chromatic aberration and vignetting, giving the image a final touch of photo realism. 
+
+Image by "J. Peter Lloyd".
+
+
+# Tone Mapping
+
+Internally, LuxRender stores the result of all light calculations as high dynamic range values. Using either linear or non linear (Reinhard)  tone mapping algorithms, these values can be converted to a ordinary low dynamic range image. This process can be influenced in real time, while a histogram aids in finding optimal settings.
 
 ![Tonemapping_Features](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/ce3808f1-f526-4de6-bce7-89b44027fa3e)
 
+To minimize the amount of post processing after finishing the rendering, LuxRender can save the output image in various color spaces and any gamma.
+
+Image by "moure".
+
+
+# Image Denoising
+
+Two noise reduction filters are included in LuxRender: GREYCStoration and Chiu. Using these filters can shorten the time needed to reach your desired render quality.
+
+![Fp06_denoise](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/3996fa4c-5287-4e61-a2c6-f4bdc6427445)
+
+
+# Fleximage (Virtual Film)
+
+LuxRender's virtual film allows you to pause and continue a rendering at any time. The current state of the rendering can even be written to a file, so that the computer (or even another computer) can continue rendering at a later moment.
+
+![Fp06_fleximage](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/f00c2d5f-f435-4dfe-a633-b97595e3b8d9)
+
+# License
+
+LuxRender is and will always be free software, both for private and commercial use. It is being developed by people with a passion for programming and for computer graphics who like sharing their work. We encourage you to download LuxRender and use it to express your artistic ideas.
+
+![Fp06_license](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/c09e6237-cd9a-4458-bf98-5445dbb1a3a3)
+
+LuxRender is an open source program. The source code of the program is freely available under the terms of the GNU General Public License version 3 as published by the Free Software Foundation.
+
+Image by "J. Peter Lloyd".
