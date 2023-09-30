@@ -6,7 +6,7 @@ The usage is quite simple: specify one or more .flm files to merge, and they wil
 
 Apart from merging images, LuxMerger can also be used to create motion blur from a series of animation frames.
 
-## Syntax
+# Syntax
 
 LuxMerger is run from a terminal window. The following syntax would merge the files node1.flm, node2.flm and node3.flm:
 
@@ -19,7 +19,7 @@ If you have run the "create_systemwide_symlinks" script located in /Applications
 
 Alternatively, you drag the "merge_filmdata" executable icon located in /Applications/LuxRender/scripts_interactive folder onto a Terminal window and press enter. You will then be prompted to drag the first film file to be merged onto the Terminal window, followed by a prompt for the second film file to be merged, and finally a prompt for the path and file name to where the merged film file is written to. If no path is specified the file is written to /Users/current_user/. Running LuxMerger in this way is more intuitive for the beginning user, but only allows for merging two film files.
 
-## Requirements
+# Requirements
 
 LuxMerger assumes the following properties to be equal between the flm's:
 
@@ -30,11 +30,11 @@ LuxMerger assumes the following properties to be equal between the flm's:
 
 Other than that it will happily merge whatever .flm files it is provided with.
 
-## Getting Help
+##Getting Help
 
 Use 'luxmerger --help' to see the help file for LuxMerger. 
 
-## Using LuxMerger for Motion Blur
+# Using LuxMerger for Motion Blur
 
 LuxRender doesn't handle complicated motions during exposure. As such LuxMerger is a viable method for doing motion blur. In this case it is crucial that all frames are rendered with an equal number of samples/pixel, otherwise noise will be unevenly distributed.
 
@@ -44,7 +44,7 @@ Use the '-haltspp' parameter (could be fairly low if you render a large number o
 
 If you're running low on disk space, an alternative is to merge the flm's individually to the master as they are completed:
 
-    "luxmerger -o master.flm frame0102.flm master.flm"
+    luxmerger -o master.flm frame0102.flm master.flm
 
 Rendering and merging may be best handled by a small script.
 
