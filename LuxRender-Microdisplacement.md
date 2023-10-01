@@ -1,6 +1,6 @@
 # Microdisplacement
 
-One of the new features in LuxRender 0.8 is Microdisplacement. It subdivides and displaces individual triangles on-the-fly during rendering, instead of pre-computing subdivision for the entire mesh. Since the results are not stored this makes it very memory friendly at the cost of CPU time.
+Microdisplacement subdivides and displaces individual triangles on-the-fly during rendering, instead of pre-computing subdivision for the entire mesh. Since the results are not stored this makes it very memory friendly at the cost of CPU time.
 
 ## Settings
 
