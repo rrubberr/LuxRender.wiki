@@ -575,6 +575,40 @@ Currently the layered material accepts 4 layers - although you could put another
 		"float opacity4" [1.0]
 		"string type" ["layered"]
 
+# Velvet
+
+The Velvet material represents a fuzzy, velvety surface. It works well for velvet and other types of cloth. Its appearance can vary wildly with lighting conditions, you may find it easier to use it in a mix with another material such as glossy. 
+
+### Parameters
+
+* Thickness defines the thickness of the "fuzz" along the surface. Higher values will give a more pronounced fuzzy-look.
+
+* p1, p2, and p3 represent 3 polynomials that define the appearance of the fuzz. They are rather abstract, so its best to just play around until you get a good result.
+
+_Velvet with thickness values 0.1 to 1.0. A thickness of 0.0 would give a pure black material_
+
+_Velvet at different p1, p2 and p3 values. Thickness is constant at 0.1_
+
+_Top row:_
+
+	p1: -60    -40    -20    20    40    60
+	p2:  10     10     10    10    10    10
+	p3:   2      2      2     2     2     2
+
+_Middle row:_
+
+	p1:  -2     -2     -2    -2    -2    -2
+	p2: -60    -40    -20    20    40    60
+	p3:   2      2      2     2     2     2
+
+_Bottom row:_
+
+p1:  -2     -2     -2    -2    -2    -2
+p2:  10     10     10    10    10    10
+p3: -60    -40    -20    20    40    60
+
+
+
 # Channels
 
 See [this page](https://github.com/rrubberr/Flatpak-LuxRender/wiki/LuxRender-Displacement) for more information on bump and displacement mapping.
