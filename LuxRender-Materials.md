@@ -585,7 +585,11 @@ The Velvet material represents a fuzzy, velvety surface. It works well for velve
 
 * p1, p2, and p3 represent 3 polynomials that define the appearance of the fuzz. They are rather abstract, so its best to just play around until you get a good result.
 
+![Velvet_thickness_0to1](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/5f27d335-e98e-4984-97ff-f77456e80342)
+
 _Velvet with thickness values 0.1 to 1.0. A thickness of 0.0 would give a pure black material_
+
+![Velvet_p1_p2_p3_examples](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/10ac30cb-9ec7-4c56-b32b-647ae9d96682)
 
 _Velvet at different p1, p2 and p3 values. Thickness is constant at 0.1_
 
