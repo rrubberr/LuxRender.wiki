@@ -577,6 +577,8 @@ Currently the layered material accepts 4 layers - although you could put another
 
 # Velvet
 
+![Velvet_header_360x360](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/92852dba-f64c-413e-851f-b38a619cc6f0)
+
 The Velvet material represents a fuzzy, velvety surface. It works well for velvet and other types of cloth. Its appearance can vary wildly with lighting conditions, you may find it easier to use it in a mix with another material such as glossy. 
 
 ### Parameters
@@ -611,7 +613,87 @@ _Bottom row:_
 	p2:  10     10     10    10    10    10
 	p3: -60    -40    -20    20    40    60
 
+# Car Paint
 
+![Material_car_paint](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/124622d9-322f-46ba-b0f3-d78f92838e74)
+
+Car Paint is an advanced glossy material, simulating a diffuse surface with multiple reflective coatings. It works well for car paint, obviously, but is also well suited to any sort of "high-tech"-looking painted surface, such as painted aircraft skin, star ships, futuristic weapons, etc. 
+
+For some quick paint jobs, car paint contains several presets derived from the paper that the car paint material itself was based on.
+
+![Carpaint_presets](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/68274018-9587-4ce3-8428-3df9330733db)
+
+_The carpaint presets. Top row, from left to right: White, Polaris Silber, Opel Titan, Ford F8. Bottom row, from left to right: Blue Matte, Blue, BMW 339, 2k Acrylack._
+
+### Parameters
+
+The parameters of the car paint material may seem complicated at first, but when the basics are understood it's not that difficult.
+
+There are 12 parameters - which seems a lot - but you can group some of them so that you actually have only 6 (M1-3, R1-3, Spec col 1-3). 
+
+![Carpaint001](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/7f96fe9f-4e82-4ffa-9bb4-053287ded3a5)
+
+You work with three gloss "layers" in carpaint and each layer has three parameters that can be controlled. In a nutshell, they are specular color (color/brightness) R (fresnel power) and M (roughness). For example the first layers parameters are "Specular color 1", "R1", "M1". (note: "layer" is a bit of a misnomer, as they do not actually stack, they are merely chosen at random. But it will be used here as a term of convenience)
+
+When setting up the gloss layers, you may find it easiest to "solo" each layer by turning the specular color on the other two layers to full black, allowing you to configure your M and R values for each layer one at a time. You will find that using higher values for M and R (such as R=.9, M=.2) produces a more "metallic" look for that layer, while lower values (such as R=.01, M=.02) produces a more "glassy" or "waxy" appearance.
+
+"Diffuse color", "Absorption color" and "Absorption Depth" are general settings, that affect the whole material.
+
+* Diffuse Color should be a well known parameter, and can simply be seen as the basic color of the material. So when you want to render a Ferrari Testarossa it surely will be red! 
+
+* Specular color controls the color and brightness of the reflections for each layer. When you set the specular color to green, the reflection of a gray object will appear green on the surface of your car paint. The reflection of a red object will appear yellow - the combination of red and green. Increasing the value of this color will result in that layer reflecting more light, producing a stronger reflection. You can also mix the specular color by using different layers.
+
+In the image below the first and second layers have different values to show how they effect each other (the diffuse color of the material is gray). If both have the same value (the ball in the middle) you get a perfect mix (red + green = yellow). The left ball shows the red dominating (orange) and the right one green (bright green).
+
+![Carpaint003](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/2dfd4792-f101-49b3-bd04-8855eae2374b)
+
+_Specular color in different layers._
+
+* The R1-3 value controls the strength of the Fresnel effect. With low R values, the reflection will only be near full strength when viewed from a very steep angle. At high values, it will be almost evenly distributed across the material.
+
+The image below illustrates the effect of raising all 3 R values together. Pay attention to the size of the dull area in the middle of the sphere, where it faces the camera head on: 
+
+![Carpaint002](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/7b9b63c1-72eb-4569-bf8e-332b589186fe)
+
+_R1-3, Fresnel power._
+
+Generally, you want to use a lower R value for your brightest, most glossy layer, and increase it for the duller layers. How much will depend on the paint you are simulating. 
+
+* M1-3 controls how strongly the reflections (which are set with R1-3) are scattered. It can be set between 0.0001 and 1.0. A value of 1.0 will make the reflections scatter the most (you will not be able to perceive the shape of anything in the reflections from the material).
+
+ATTENTION!!: The minimum of this parameter is 0.0001! If you set it to 0.0 it will actually will be on maximum. It must have a value above 0.0! The Image below illustrates the effect: 
+
+![Carpaint004](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/d00afe56-b5a8-485b-b8b7-cbdffce36297)
+
+_M1-3 (reflection scattering)._
+
+* Absorption color and depth. Absorption means that the light which reaches the car paint is not reflected but "swallowed" by it. Assuming a color space consisting of red, green and blue and the laws of additive color mixing, there are some very interesting facts about car paint in LuxRender.
+* If you put a lamp into your scene with white light, this light is a perfect mixture of red, green and blue. When you give the absorption color of your car paint a value of red (left Ball in the image below) it will absorb the red component of the light from your white lamp. The effect you can see below might be confusing at first, but it's logical. Red is absorbed, and green and blue still reflect to the camera. The mixture of green and blue is cyan and that is what you see below. The ball in the middle has green as the absorption color and that means that a mixture of red and blue is still reaching the camera - hence the ball is magenta. For the right ball: absorption color = blue, so it appears red + green = yellow.
+Depth
+
+The absorption depth controls how far the light goes into the surface of your car paint before it is totally absorbed. When the depth is 0.0 the light is absorbed directly. That means among others, that the diffuse color of your car paint will disappear under the effect of your absorption settings. When you set a little depth, the diff color will shine through a little bit, like you can see below (the diffuse color is gray there). The absorption depth can have values between 0.0 and 15.0. 
+
+![Carpaint005](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/3311ea6f-cb70-444f-8f30-9c97be0213dd)
+
+_Example for the absorption color and -depth (diff col = gray)._
+
+Here is the effect of a different diffuse color:
+
+![Carpaint006](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/3a1bf7f9-71ba-48a7-9d43-4e796e38dc81)
+
+_Example for the absorption color and -depth (diff col = yellow)._
+
+The image above is nearly the same as the first one. The values of absorption are the same and only the diffuse col has changed - to yellow. As you see the left ball is green with a little yellow shining through. But why green? Red is absorbed from the paint, so green and blue are left plus yellow from the diffuse color. Yellow and blue are complementary, which means they cancel each other - so only green is left.
+
+But wouldn't that mean, that we should also have no yellow? Well, the reason why we still see that yellow touch is the value of the absorption depth. Remember, until the light reaches that depth it is not affected by the absorption, so not all of the diffuse color is affected. 
+
+### Example
+
+Here is an example of the settings for simple realistic car paint - absorption color is black and depth is 0:
+
+![Carpaint007](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/38d0296d-a7bd-4c50-90d5-e17d90d8903a)
+
+# Scatter
 
 # Channels
 
