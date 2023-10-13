@@ -695,6 +695,21 @@ Here is an example of the settings for simple realistic car paint - absorption c
 
 # Scatter
 
+![Scatter](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/a77a3fb1-053b-487e-b2f7-be2450442e8c)
+
+Scatter is a diffuse material with a surface-scattering effect. In most cases, it is best combined with the null material and homogeneous volume in a mix material for rendering things such as clouds, flames, gas halos, corona discharge, etc. When combined with null+homogeneous, it can give the volume more color and an extra scattering "kick" to light as it crosses the boundary of the mesh, mimicking the glow flames (for example) have when viewed edge-on.
+
+### Parameters
+
+* Diffuse color is the only color of the material, it is the color of the reflected and scattered light.
+* Phase function (asymmetry) is a number between -1 and +1 that determines if the scattering is primarily forward (same direction as the ray was traveling) or backwards (back towards where the ray came from). Positive values are more forward scattering (best for clear particles), negative values are more backward scattering (best for opaque particles). 0 is isotropic, meaning the light is scattered evenly in all directions. 
+
+### Example
+
+![St_elmos_fire](https://github.com/rrubberr/Flatpak-LuxRender/assets/11138056/4c03f01a-31b8-4312-895f-cb06b2a89afa)
+
+_The cloud in this image is a mix of 10% scatter, 90% null. Note the scattering effect around the edges of the cloud._
+
 # Channels
 
 See [this page](https://github.com/rrubberr/Flatpak-LuxRender/wiki/LuxRender-Displacement) for more information on bump and displacement mapping.
